@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a050c">
+<title>Apoorva &amp; Armaan · 18 January 2027</title>
+<meta name="description" content="With the blessings of our families — Apoorva &amp; Armaan · 18 January 2027 · New Delhi">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apoorva &amp; Armaan">
+<meta property="og:title" content="Apoorva &amp; Armaan · Wedding Invitation">
+<meta property="og:description" content="With the blessings of our families · 18 January 2027 · New Delhi. Tap to open your invitation.">
+<meta property="og:url" content="https://foxtrot2000.github.io/armaan_wedding/">
+<meta property="og:image" content="https://foxtrot2000.github.io/armaan_wedding/og_cover.jpg">
+<meta property="og:image:secure_url" content="https://foxtrot2000.github.io/armaan_wedding/og_cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Apoorva and Armaan walking hand in hand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://foxtrot2000.github.io/armaan_wedding/og_cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#3a050c;--gold2:#f3d79a;--ink:#7b1b20;--script:"Playfair Display",Georgia,"Times New Roman",serif;--serif:"Cormorant Garamond",Georgia,serif;
+  --colW:100vw;--stageH:100vh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--deep);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:var(--deep);font-family:var(--serif);-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body.locked{overflow:hidden;height:100%}
+img{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#spacer{width:1px}
+
+/* ---------- stage: one screen, sized to the phone in hand ---------- */
+#stage,#hook{position:fixed;top:0;left:50%;width:var(--colW);height:var(--stageH);transform:translateX(-50%)}
+#stage{z-index:1;overflow:hidden;background:var(--deep);container-type:inline-size}
+.scene{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:visible;transform-origin:50% 45%;will-change:transform;backface-visibility:hidden}
+.scene.on{visibility:visible}
+.scene.cur{pointer-events:auto}
+.scene .fillT,.scene .fillB{position:absolute;left:0;right:0;height:50%}
+.scene .fillT{top:0}.scene .fillB{bottom:0}
+.scene .inner{position:absolute;inset:0;overflow:hidden}
+.scene .cap{position:absolute;left:0;right:0;bottom:100%;height:30cqw;pointer-events:none}
+.scene .cap canvas{display:block;width:100%;height:100%}
+html{scroll-snap-type:y mandatory}
+#spacer{position:relative}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.scene .ext{position:absolute;left:0;width:100%;height:auto}
+.scene .shade{position:absolute;inset:0;background:#2a0308;opacity:0;pointer-events:none;z-index:40}
+.sec{position:absolute;left:0;width:100%;container-type:inline-size}
+.panel{position:relative;width:100%;height:100%}
+.panel .base{display:none}
+
+/* ---------- title cards between scenes ---------- */
+#hook{z-index:25;pointer-events:none;overflow:hidden;container-type:inline-size}
+#vig{position:absolute;inset:0;background:#2a0308;opacity:0}
+#tc{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center;color:#f3d79a;opacity:0}
+#tc .bs{display:block;font-family:var(--script);font-size:10.6cqw;line-height:1.3;white-space:nowrap}
+#tc .bc{display:block;font-weight:600;font-size:3cqw;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;margin-top:1cqw}
+
+/* script headings typeset over the cards (Mehendi typography) */
+.script{position:absolute;z-index:11;transform:translate(-50%,-50%);font-family:var(--script);line-height:1.3;white-space:nowrap;padding:0 .35em;pointer-events:none;
+  clip-path:inset(0 100% 0 0)}
+.sec.in .script{animation:write 2.4s cubic-bezier(.5,.1,.3,1) var(--wd,.2s) forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.caps{position:absolute;z-index:11;transform:translate(-50%,-50%);font-weight:600;white-space:nowrap;text-transform:uppercase;letter-spacing:.5em;padding-left:.5em;opacity:0;transition:opacity 1.4s 1.2s;pointer-events:none}
+.sec.in .caps{opacity:1}
+
+/* readable text typeset over the artwork */
+.tx{position:absolute;z-index:11;left:50%;transform:translate(-50%,-50%);text-align:center;line-height:1.25;white-space:nowrap;color:#6b2a26;font-family:var(--serif);font-weight:500;pointer-events:none;opacity:0;transition:opacity 1.2s ease .2s}
+.sec.in .tx{opacity:1}
+.tx.lt{color:#f6e3b4;text-shadow:0 1px 3px rgba(40,10,0,.35)}
+.tx.ttl{font-family:var(--script);font-weight:600;line-height:1.1;color:#f3d79a;text-shadow:0 2px 6px rgba(40,10,0,.3)}
+.tx.uc{font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding-left:.14em}
+.uph{position:absolute;z-index:8;pointer-events:none}
+.uph img{width:100%;height:auto}
+.tx.row{display:flex;align-items:baseline;width:70%;font-size:4.2cqw;font-weight:600;letter-spacing:.04em}
+.tx.row b{flex:1;min-width:4cqw;margin:0 2cqw;border-bottom:.5cqw dotted currentColor;opacity:.55;transform:translateY(-.3em)}
+.tx.row span:last-child{font-weight:700;font-size:1.16em;color:#f3d79a;letter-spacing:.02em}
+.plq{position:absolute;z-index:11;transform:translate(-50%,-50%);aspect-ratio:300/100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(30,10,0,.28));opacity:0;transition:opacity 1.2s ease .4s}
+.sec.in .plq{opacity:1}
+.plq svg{position:absolute;inset:0;width:100%;height:100%}
+.plq>*:not(svg){position:relative}
+.plq b{font-family:var(--serif);font-weight:600;font-size:2.9cqw;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#8a5a1e}
+.plq span{font-family:var(--script);font-weight:600;font-size:var(--fs,4.8cqw);line-height:1.15;color:var(--ac);white-space:nowrap;margin:.6cqw 0 1.4cqw}
+.plq em{display:flex;gap:1.6cqw}
+.plq u{display:block;width:3.8cqw;height:3.8cqw;border-radius:50%;box-shadow:0 0 0 .35cqw #fff8ea,0 0 0 .6cqw #c9a24a}
+.plq .fl{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;color:#b8862e;font-size:3.6cqw}
+.plq .fl.l{left:5%}.plq .fl.r{right:5%}
+.tx i.ln{display:inline-block;width:7.5cqw;height:1px;background:currentColor;vertical-align:middle;margin:0 1.6cqw;opacity:.75}
+.varch{display:block;width:100%;height:100%}
+.vsprig{display:block;width:100%;height:auto}
+.tx.sw{display:flex;gap:1.8cqw}
+.tx.sw u{display:block;width:4.2cqw;height:4.2cqw;border-radius:50%;box-shadow:0 0 0 .4cqw #fff8ea,0 0 0 .7cqw #c9a24a}
+.rgem{position:absolute;z-index:9;width:25%;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,20,.45));animation:rgf 6s ease-in-out infinite}
+.rgem svg{display:block;width:100%;height:auto}
+@keyframes rgf{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-54%)}}
+.sglow{position:absolute;z-index:9;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,236,170,.55) 0,rgba(255,220,140,.18) 35%,transparent 70%);mix-blend-mode:screen;animation:sglow 3.6s ease-in-out infinite}
+@keyframes sglow{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.fairy{position:absolute;z-index:9;width:2.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fffbe6 0,rgba(255,230,160,.85) 30%,rgba(255,210,120,0) 70%);mix-blend-mode:screen;animation:fairy 2.6s ease-in-out infinite}
+@keyframes fairy{0%,100%{opacity:.25}50%{opacity:1}}
+.vbtn{position:absolute;z-index:14;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:1.4cqw;padding:1.3cqw 3.6cqw;border:1px solid #7a1d24;border-radius:999px;
+  background:#fffaf1;color:#7a1d24;font:600 2.6cqw/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;pointer-events:auto;opacity:0;transition:opacity 1.2s .3s}
+.sec.in .vbtn{opacity:1}
+.tel{position:absolute;z-index:14;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:1.6cqw;font:500 3.7cqw/1 var(--serif);letter-spacing:.08em;color:#7a1d24;text-decoration:none;white-space:nowrap;pointer-events:auto;opacity:0;transition:opacity 1.2s .5s}
+.sec.in .tel{opacity:1}
+.tel svg{width:3.6cqw;height:3.6cqw}
+.vbtn svg{width:2.8cqw;height:2.8cqw}
+.h15{position:absolute;z-index:12;width:13.4%;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.h15 img{display:block;width:100%;height:auto}
+.h15 b{position:absolute;left:0;right:0;top:45%;transform:translateY(-50%);text-align:center;font:500 3.6cqw/1 var(--serif);color:#fff6ea}
+.tx.dev{font-family:"Tiro Devanagari Hindi","Kohinoor Devanagari","Noto Serif Devanagari",serif;font-weight:400}
+.tx.orn{display:flex;align-items:center;gap:2.4cqw;color:#c9a24a;font-size:3cqw}
+.tx.orn i{display:block;width:12cqw;height:1px;background:linear-gradient(90deg,transparent,#c9a24a)}
+.tx.orn i+i{background:linear-gradient(90deg,#c9a24a,transparent)}
+.tx sup{font-size:.55em;letter-spacing:.05em;vertical-align:.7em}
+
+/* ---------- the illustrations themselves come alive ---------- */
+.spr{position:absolute;z-index:10;opacity:0;cursor:pointer;pointer-events:auto;will-change:transform}
+.spr img{width:100%;height:auto;transform-origin:50% 60%;animation:hover var(--hd,4.2s) ease-in-out var(--hdel,0s) infinite alternate}
+.spr.flying img{animation:flap .17s ease-in-out infinite alternate}
+@keyframes hover{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(2%,-7%) rotate(-3deg)}100%{transform:translate(-2%,-2%) rotate(2deg)}}
+@keyframes flap{from{transform:scaleY(1) translateY(0)}to{transform:scaleY(.7) scaleX(1.05) translateY(7%)}}
+.el{position:absolute;z-index:9;pointer-events:auto;cursor:pointer;will-change:transform}
+.el img{width:100%}
+/* plants & garlands sway from where they grow, and catch the light */
+.sway{animation:sway var(--sd,5s) ease-in-out var(--sdl,0s) infinite alternate}
+@keyframes sway{from{transform:rotate(calc(var(--amp,2deg) * -1))}to{transform:rotate(var(--amp,2deg))}}
+.shine img{animation:shine var(--shd,7s) ease-in-out var(--shl,0s) infinite}
+@keyframes shine{0%,80%,100%{filter:none}88%{filter:brightness(1.18) saturate(1.12)}}
+.walk{animation:walk var(--wk,16s) ease-in-out infinite}
+.walk img{animation:step .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes walk{0%{transform:translateX(0) scaleX(1)}46%{transform:translateX(var(--dist,8%)) scaleX(1)}50%{transform:translateX(var(--dist,8%)) scaleX(-1)}96%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes step{from{transform:translateY(0) rotate(-.8deg)}to{transform:translateY(-2.2%) rotate(.8deg)}}
+.star{animation:twinkle 4.5s ease-in-out infinite}
+.star img{transform-origin:50% 50%}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);filter:none}50%{transform:scale(1.08) rotate(8deg);filter:brightness(1.2)}}
+.lamp{position:absolute;z-index:10;transform-origin:50% 0;animation:swing var(--sd,3.6s) ease-in-out infinite alternate;cursor:pointer}
+.lamp img{width:100%;transform-origin:50% 0}
+@keyframes swing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.sun{position:absolute;z-index:9;pointer-events:auto;cursor:pointer;animation:sunsway 9s ease-in-out infinite}
+.sun img{width:100%}
+@keyframes sunsway{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.05)}}
+.perch{position:absolute;z-index:10;cursor:pointer;transform-origin:var(--px,50%) 100%;animation:perch var(--pd,5.5s) ease-in-out var(--pdel,0s) infinite}
+.perch img{width:100%}
+@keyframes perch{0%,100%{transform:rotate(0)}14%{transform:rotate(-4deg)}22%{transform:rotate(-2deg)}30%{transform:rotate(-4.5deg)}44%{transform:rotate(0)}58%{transform:rotate(3deg)}63%{transform:rotate(0) translateY(-4%)}67%{transform:rotate(0)}80%{transform:rotate(2deg)}}
+.peahead{position:absolute;z-index:10;transform-origin:60% 100%;animation:peck 6s ease-in-out infinite;cursor:pointer}
+.peahead img{width:100%}
+@keyframes peck{0%,100%{transform:rotate(0)}12%{transform:rotate(-6deg)}22%{transform:rotate(-3deg)}30%{transform:rotate(-6.5deg)}45%{transform:rotate(1deg)}60%{transform:rotate(4deg)}68%{transform:rotate(2deg)}76%{transform:rotate(4deg)}88%{transform:rotate(0)}}
+.hot{position:absolute;z-index:14;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;pointer-events:auto}
+.heartspr{position:absolute;z-index:12;opacity:0;cursor:pointer;pointer-events:auto;transform-origin:50% 60%}
+.heartspr img{width:100%}
+
+.dg{position:absolute;z-index:11;transform:translate(-50%,-50%);font-weight:500;font-size:9.7cqw;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.dg span{display:inline-block}
+.dg span.tick{animation:tick .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes tick{from{transform:translateY(-22%);opacity:.15}to{transform:none;opacity:1}}
+a.btn{position:absolute;z-index:14;border-radius:999px;transform:translate(-50%,-50%);transition:background .3s;pointer-events:auto}
+a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
+
+.cue{position:absolute;left:50%;bottom:3.5%;z-index:30;transform:translateX(-50%);color:#fff7e4;text-align:center;font-weight:600;font-size:3.8cqw;letter-spacing:.3em;text-transform:uppercase;
+  background:#690a13;padding:1.6cqw 4cqw 1.4cqw;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.cue b{display:block;margin:1.2cqw auto 0;width:2.6cqw;height:2.6cqw;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(40%) rotate(45deg)}}
+
+/* ---------- envelope ---------- */
+#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#4a0710;transition:opacity .55s ease}
+#dim{position:fixed;inset:0;z-index:50;background:#140104;opacity:0;pointer-events:none}
+#intro.gone{opacity:0;pointer-events:none}
+.env{position:relative;width:min(100vw,560px,calc(96svh * 1087 / 1446));aspect-ratio:1087/1446;perspective:1500px;container-type:inline-size}
+.env>*{position:absolute}
+.env .inside{inset:0;background:#5a0912}
+.env .card{left:8%;top:3.5%;width:84%;z-index:2;clip-path:inset(-400% -10% 14% -10%)}
+.env .card img{width:100%}
+.env .front{inset:0;width:100%;height:100%;z-index:3}
+.env .el,.env .sun{z-index:3;pointer-events:none}
+.env .flapwrap{left:0;top:0;width:100%;height:76.49%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
+.env .flapwrap img,.env .flapwrap .back{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env .flapwrap .back{transform:rotateX(180deg);background:#e9dcc5;-webkit-mask:url(env_flap.webp) center/100% 100% no-repeat;mask:url(env_flap.webp) center/100% 100% no-repeat}
+.env .fname{position:absolute;left:0;right:0;top:36.7%;transform:translateY(-50%);text-align:center;white-space:nowrap;font-family:var(--script);font-weight:500;font-size:8.6cqw;line-height:1.1;color:#9a6a1c;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
+.env .fname b{font-weight:500;color:#c9a24a}
+.env .seal{left:50%;top:68.1%;width:15%;aspect-ratio:1;z-index:5;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #c9a24a;animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.75);opacity:.95}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+.env .hint{left:0;right:0;top:56%;z-index:6;text-align:center;color:#8a5a1e;font-weight:600;font-size:3.7cqw;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;pointer-events:none;transition:opacity .5s}
+.env .hint i{display:block;font-family:var(--script);font-style:normal;letter-spacing:0;text-transform:none;font-size:5.6cqw;font-weight:500;margin-top:.15em}
+.tapzone{position:absolute;inset:0;z-index:7;cursor:pointer;background:none;border:0}
+
+#music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #c9a24a;
+  background:#4a0710;display:grid;place-items:center;cursor:pointer;color:var(--gold2);opacity:0;transition:opacity .8s}
+#music.show{opacity:1}
+#music svg{width:22px;height:22px}
+#music .disc{animation:spin2 4s linear infinite;animation-play-state:paused}
+#music.on .disc{animation-play-state:running}
+#music .slash{display:none}
+#music:not(.on) .slash{display:block}
+@keyframes spin2{to{transform:rotate(360deg)}}
+#prog{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:calc(var(--colW) - 28px);z-index:56;display:flex;gap:4px;opacity:0;transition:opacity .8s;pointer-events:none}
+#prog.show{opacity:1}
+#prog i{flex:1;height:3px;border-radius:3px;background:rgba(70,12,12,.25);overflow:hidden;box-shadow:0 0 0 .5px rgba(255,240,210,.35)}
+#prog i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#f3d79a)}
+#ppill{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:57;padding:12px 22px;border-radius:999px;background:rgba(40,4,10,.78);color:#f3d79a;
+  font:600 15px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;white-space:nowrap}
+#ppill.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#replay{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);z-index:58;border:1px solid #c9a24a;background:#4a0710;color:#f3d79a;
+  font:600 13px/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;box-shadow:0 4px 14px rgba(0,0,0,.3);border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+#replay.show{opacity:1;pointer-events:auto}
+#nav{position:fixed;right:max(8px,calc((100vw - var(--colW))/2 - 26px));top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:11px;opacity:0;transition:opacity .8s}
+#nav.show{opacity:1}
+#nav button{width:7px;height:7px;border-radius:50%;border:1px solid #e6c071;background:transparent;cursor:pointer;position:relative;transition:all .4s}
+#nav button.on{background:var(--gold2);transform:scale(1.5)}
+#nav button span{position:absolute;right:16px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--script);font-size:22px;color:var(--gold2);opacity:0;transition:opacity .3s;pointer-events:none}
+@media (hover:hover){#nav button:hover span{opacity:1}}
+@media (max-width:540px){#nav{right:4px;gap:9px}#nav button{width:6px;height:6px}}
+@media (prefers-reduced-motion:reduce){.spr img,.lamp,.sun,.peahead,.perch,.sway,.walk,.walk img,.shine img{animation:none!important}.script{clip-path:none}}
+</style>
+</head>
+<body class="locked">
+<div id="spacer"></div>
+<div id="stage" aria-label="Wedding invitation of Apoorva and Armaan"></div>
+
+<div id="dim" aria-hidden="true"></div>
+<section id="intro" aria-label="Envelope">
+  <div class="env" id="env">
+    <div class="inside"></div>
+    <div class="card" id="envcard"><img src="couple.webp" alt=""></div>
+    <img class="front" src="env_base.webp" alt="">
+    <div class="el sway" id="palmL" style="--amp:2.4deg;--sd:4.6s"><img src="a_env_palmL.webp" alt=""></div>
+    <div class="el sway" id="palmR" style="--amp:2.2deg;--sd:5.3s;--sdl:-1.4s"><img src="a_env_palmR.webp" alt=""></div>
+    <div class="el walk" id="eleE" style="--dist:9%;--wk:18s"><img src="a_env_ele.webp" alt=""></div>
+    <div class="sun" id="envsun"><img src="env_sun.webp" alt=""></div>
+    <div class="flapwrap" id="flap"><img src="env_flap.webp" alt=""><div class="fname">Apoorva <b>&amp;</b> Armaan</div><div class="back"></div></div>
+    <div class="seal" id="seal"></div>
+    <div class="hint" id="hint">Tap the seal</div>
+    <button class="tapzone" id="open" aria-label="Open the invitation"></button>
+  </div>
+</section>
+
+<button id="music" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+    <g class="disc" style="transform-origin:12px 12px"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5" opacity=".6"/></g>
+    <path class="slash" d="M4 4l16 16"/>
+  </svg>
+</button>
+<nav id="nav"></nav>
+<div id="prog" aria-hidden="true"></div>
+<div id="ppill" aria-live="polite"></div>
+<button id="replay" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:6px"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg>Replay</button>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+const META = {"wedding":{"w":1031,"h":1526,"sprites":[{"f":"wedding_s0.webp","x":811,"y":161,"w":66,"h":28},{"f":"wedding_s1.webp","x":861,"y":181,"w":56,"h":55},{"f":"wedding_s2.webp","x":51,"y":353,"w":55,"h":63},{"f":"wedding_s3.webp","x":111,"y":422,"w":56,"h":55},{"f":"wedding_s4.webp","x":951,"y":564,"w":54,"h":58},{"f":"wedding_s5.webp","x":860,"y":713,"w":54,"h":50},{"f":"wedding_s6.webp","x":106,"y":845,"w":69,"h":27}]},"venues":{"w":1086,"h":1448},"cal":{"w":1086,"h":1448,"sprites":[{"f":"cal_s0.webp","x":490,"y":89,"w":121,"h":157},{"f":"cal_s1.webp","x":840,"y":139,"w":113,"h":142}],"hearts":{"x":154,"y":798,"w":252,"h":81},"sun":{"f":"cal_sun.webp","x":91,"y":126,"w":172,"h":182}},"family":{"w":1086,"h":1448,"sprites":[{"f":"family_l0.webp","x":50,"y":0,"w":104,"h":409},{"f":"family_l1.webp","x":145,"y":0,"w":93,"h":301}]},"countdown":{"w":1086,"h":1448,"digits":[{"cx":301,"cy":645,"h":66},{"cx":462,"cy":645,"h":66},{"cx":624,"cy":645,"h":66},{"cx":786,"cy":645,"h":66}],"perch":[{"f":"cd_b0.webp","x":259,"y":321,"w":68,"h":52},{"f":"cd_b1.webp","x":760,"y":321,"w":68,"h":52}],"peacock":{"f":"cd_peacock_head.webp","x":862,"y":1138,"w":31,"h":62}},"env":{"w":1087,"h":1446,"sun":{"f":"env_sun.webp","x":871,"y":875,"w":138,"h":130},"flapH":1106},"edges":{"couple":{"top":"#522829","bot":"#807454"},"cal":{"top":"#fbead8","bot":"#123146"},"family":{"top":"#f3e6d8","bot":"#efe2d2"},"haldi":{"top":"#7d3f01","bot":"#803b01"},"mehendi":{"top":"#636235","bot":"#c18a55"},"wedding":{"top":"#70061c","bot":"#6a0a1d"},"venues":{"top":"#f6e8dd","bot":"#f5e7db"},"countdown":{"top":"#faeada","bot":"#7e8788"}},"anim":{"env":{"palmL":{"f":"a_env_palmL.webp","x":15,"y":963,"w":247,"h":197},"palmR":{"f":"a_env_palmR.webp","x":885,"y":1020,"w":197,"h":160},"ele":{"f":"a_env_ele.webp","x":118,"y":1129,"w":270,"h":173}},"cal":{"ele":{"f":"a_cal_ele.webp","x":892,"y":1056,"w":138,"h":114},"brL":{"f":"a_cal_brL.webp","x":0,"y":0,"w":130,"h":115},"brR":{"f":"a_cal_brR.webp","x":950,"y":0,"w":136,"h":115}},"venues":{"l":{"f":"a_ven_l.webp","x":200,"y":1022,"w":112,"h":203},"r":{"f":"a_ven_r.webp","x":770,"y":1022,"w":112,"h":204}},"countdown":{"top":{"f":"a_cd_top.webp","x":495,"y":193,"w":97,"h":87},"mid":{"f":"a_cd_mid.webp","x":515,"y":930,"w":60,"h":58}},"family":{"banana":{"f":"a_fam_banana.webp","x":780,"y":0,"w":306,"h":669},"tube":{"f":"a_fam_tube.webp","x":55,"y":865,"w":158,"h":255}}}};
+const EXT = {"us":{"W":941,"H":1672,"sets":{"std":{"T":1673,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[16,16,16,16,16,16,16,16,16,16,16,16,16,16,16],[32,32,32,32,32,32,32,32,32,32,32,32,32,32,32],[48,48,48,48,48,48,48,48,48,48,48,48,48,48,48],[64,64,64,64,64,64,64,64,64,64,64,64,64,64,64],[80,80,80,80,80,80,80,80,80,80,80,80,80,80,80],[96,96,96,96,96,96,96,96,96,96,96,96,96,96,96],[112,112,112,112,112,112,112,112,112,112,112,112,112,112,112],[128,128,128,128,128,128,128,128,128,128,128,128,128,128,128],[144,144,144,144,144,144,144,144,144,144,144,144,144,144,144],[160,160,160,160,160,160,160,160,160,160,160,160,160,160,160],[176,176,176,176,176,176,176,176,176,176,176,176,176,176,176],[192,192,192,192,192,192,192,192,192,192,192,192,192,192,192],[208,208,208,208,208,208,208,208,208,208,208,208,208,208,208],[224,224,224,224,224,224,224,224,224,224,224,224,224,224,224],[240,240,240,240,240,240,240,240,240,240,240,240,240,240,240],[256,256,256,256,256,256,256,256,256,256,256,256,256,256,256],[272,272,272,272,272,272,272,272,272,272,272,272,272,272,272],[288,288,288,288,288,288,288,288,288,288,288,288,288,288,288],[304,304,304,304,304,304,304,304,304,304,304,304,304,304,304],[320,320,320,320,320,320,320,320,320,320,320,320,320,320,320],[336,336,336,336,336,336,336,336,336,336,336,336,336,336,336],[352,352,352,352,352,352,352,352,352,352,352,352,352,352,352],[368,368,368,368,368,368,368,368,368,368,368,368,368,368,368],[384,384,384,384,384,384,384,384,384,384,384,384,384,384,384],[400,400,400,400,400,400,400,400,400,400,400,400,400,400,400],[416,416,416,416,416,416,416,416,416,416,416,416,416,416,416],[432,432,432,432,432,432,432,432,432,432,432,432,432,432,432],[448,448,448,448,448,448,448,448,448,448,448,448,448,448,448],[464,464,464,464,464,464,464,464,464,464,464,464,464,464,464],[480,480,480,480,480,480,480,480,480,480,480,480,480,480,480],[496,496,496,496,496,496,496,496,496,496,496,496,496,496,496],[512,512,512,512,512,512,512,512,512,512,512,512,512,512,512],[528,528,528,528,528,528,528,528,528,528,528,528,528,528,528],[544,544,544,544,544,544,544,544,544,544,544,544,544,544,544],[560,560,560,560,560,560,560,560,560,560,560,560,560,560,560],[576,576,576,576,576,576,576,576,576,576,576,576,576,576,576],[592,592,592,592,592,592,592,592,592,592,592,592,592,592,592],[608,608,608,608,608,608,608,608,608,608,608,608,608,608,608],[624,624,624,624,624,624,624,624,624,624,624,624,624,624,624],[640,640,640,640,640,640,640,640,640,640,640,640,640,640,640],[656,656,656,656,656,656,656,656,656,656,656,656,656,656,656],[672,672,672,672,672,672,672,672,672,672,672,672,672,673,673],[688,688,688,688,688,688,688,688,688,688,688,688,688,689,689],[704,704,705,705,705,705,705,705,705,705,705,705,705,705,705],[721,720,721,721,721,721,721,721,721,721,721,721,721,721,721],[737,737,737,737,737,737,737,737,737,737,737,737,737,737,737],[753,753,753,753,753,753,753,753,753,753,753,753,753,753,753],[769,769,769,769,769,769,769,769,769,769,769,769,769,769,769],[785,785,785,785,785,785,785,785,785,785,785,785,785,785,785],[801,801,801,801,801,801,801,801,801,801,801,801,801,801,801],[817,817,817,817,817,817,817,817,817,817,817,817,817,817,817],[833,833,833,833,833,833,833,833,833,833,833,833,833,833,833],[849,849,849,849,849,849,849,849,849,849,849,849,849,849,849],[865,865,865,865,865,865,865,865,865,865,865,865,865,865,865],[881,881,881,881,881,881,881,881,881,881,881,881,881,881,881],[897,897,897,897,897,897,897,897,897,897,897,897,897,897,897],[913,913,913,913,913,913,913,913,913,913,913,913,913,913,913],[929,929,929,929,929,929,929,929,929,929,929,929,929,929,929],[945,945,945,945,945,945,945,945,945,945,945,945,945,945,945],[961,961,961,961,961,961,961,961,961,961,961,961,961,961,961],[977,977,977,977,977,977,977,977,977,977,977,977,977,977,977],[993,993,993,993,993,993,993,993,993,993,993,993,993,993,993],[1009,1009,1009,1009,1009,1009,1009,1009,1009,1009,1009,1009,1009,1009,1009],[1025,1025,1025,1025,1025,1025,1025,1025,1025,1025,1025,1025,1025,1025,1025],[1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041],[1057,1057,1057,1057,1057,1057,1057,1057,1057,1057,1057,1057,1057,1057,1057],[1073,1073,1073,1073,1073,1073,1073,1073,1073,1073,1073,1073,1073,1073,1073],[1089,1089,1089,1089,1089,1089,1089,1089,1089,1089,1089,1089,1089,1089,1089],[1105,1105,1105,1105,1105,1105,1105,1105,1105,1105,1105,1105,1105,1105,1105],[1121,1121,1121,1121,1121,1121,1121,1121,1121,1121,1121,1121,1121,1121,1121],[1137,1137,1137,1137,1137,1137,1137,1137,1137,1137,1137,1137,1137,1137,1137],[1153,1153,1153,1153,1153,1153,1153,1153,1153,1153,1153,1153,1153,1153,1153],[1169,1169,1169,1169,1169,1169,1169,1169,1169,1169,1169,1169,1169,1169,1169],[1185,1185,1185,1185,1185,1185,1185,1185,1185,1185,1185,1185,1185,1185,1185],[1201,1201,1201,1201,1201,1201,1201,1201,1201,1201,1201,1201,1201,1201,1201],[1217,1217,1217,1217,1217,1217,1217,1217,1217,1217,1217,1217,1217,1217,1217],[1233,1233,1233,1233,1233,1233,1233,1233,1233,1233,1233,1233,1233,1233,1233],[1249,1249,1249,1249,1249,1249,1249,1249,1249,1249,1249,1249,1249,1249,1249],[1265,1265,1265,1265,1265,1265,1265,1265,1265,1265,1265,1265,1265,1265,1265],[1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281],[1297,1297,1297,1297,1297,1297,1297,1297,1297,1297,1297,1297,1297,1297,1297],[1313,1313,1313,1313,1313,1313,1313,1313,1313,1313,1313,1313,1313,1313,1313],[1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329,1329],[1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345],[1361,1361,1361,1361,1361,1361,1361,1361,1361,1361,1361,1361,1361,1361,1361],[1377,1377,1377,1377,1377,1377,1377,1377,1377,1377,1377,1377,1377,1377,1377],[1393,1393,1393,1393,1393,1393,1393,1393,1393,1393,1393,1393,1393,1393,1393],[1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409],[1425,1425,1425,1425,1425,1425,1425,1425,1425,1425,1425,1425,1425,1425,1425],[1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441],[1457,1457,1457,1457,1457,1457,1457,1457,1457,1457,1457,1457,1457,1457,1457],[1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473],[1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489,1489],[1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505],[1521,1521,1521,1521,1521,1521,1521,1521,1521,1521,1521,1521,1521,1521,1521],[1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537],[1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553],[1569,1569,1569,1569,1569,1569,1569,1569,1569,1569,1569,1569,1569,1569,1569],[1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585],[1601,1601,1601,1601,1601,1601,1601,1601,1601,1601,1601,1601,1601,1601,1601],[1617,1617,1617,1617,1617,1617,1617,1617,1617,1617,1617,1617,1617,1617,1617],[1633,1633,1633,1633,1633,1633,1633,1633,1633,1633,1633,1633,1633,1633,1633],[1649,1649,1649,1649,1649,1649,1649,1649,1649,1649,1649,1649,1649,1649,1649],[1665,1665,1665,1665,1665,1665,1665,1665,1665,1665,1665,1665,1665,1665,1665]]},"tall":{"T":2039,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[16,16,16,16,16,16,16,16,16,16,16,16,16,16,16],[32,32,32,32,32,32,32,32,32,32,32,32,32,32,32],[48,48,48,48,48,48,48,48,48,48,48,48,48,48,48],[64,64,64,64,64,64,64,64,64,64,64,64,64,64,64],[80,80,80,80,80,80,80,80,80,80,80,80,80,80,80],[96,96,96,96,96,96,96,96,96,96,96,96,96,96,96],[112,112,112,112,112,112,112,112,112,112,112,112,112,112,112],[128,128,128,128,128,128,128,128,128,128,128,128,128,128,128],[144,144,144,144,144,144,144,144,144,144,144,144,144,144,144],[160,160,160,160,160,160,160,160,160,160,160,160,160,160,160],[176,176,176,176,176,176,176,176,176,176,176,176,176,176,176],[192,192,192,192,192,192,192,192,192,192,192,192,192,192,201],[208,208,208,208,208,208,208,208,208,208,208,208,208,210,233],[224,224,226,226,226,226,226,226,226,226,226,226,226,226,265],[240,241,242,242,242,242,242,242,242,242,242,242,242,242,294],[256,258,258,258,258,258,258,258,258,258,258,258,258,265,310],[272,274,274,274,274,274,274,274,274,274,274,274,274,297,326],[293,290,290,293,293,293,293,293,293,293,293,293,293,329,342],[318,307,309,324,324,324,324,324,324,324,324,324,324,358,358],[334,329,335,356,356,356,356,356,356,356,356,356,356,374,374],[352,349,366,388,388,388,388,388,388,388,388,388,388,390,390],[369,367,398,406,406,406,406,406,406,406,406,406,406,406,406],[385,385,422,424,424,424,424,424,424,424,424,424,424,422,422],[401,401,441,450,450,450,450,450,450,450,450,450,450,438,438],[417,430,466,466,466,466,466,466,466,466,466,466,466,454,454],[433,462,482,492,492,492,492,492,492,492,492,492,492,478,470],[449,494,506,524,524,524,524,524,524,524,524,524,524,501,486],[480,526,538,556,556,556,556,556,556,556,556,556,556,526,508],[512,556,570,588,588,588,588,588,588,588,588,588,588,556,537],[543,586,602,616,616,616,616,616,616,616,616,616,616,585,568],[575,615,631,632,632,632,632,632,632,632,632,632,632,617,600],[605,643,648,648,648,648,648,648,648,648,648,648,648,647,632],[637,673,664,664,664,664,664,664,664,664,664,664,664,669,664],[668,699,680,687,687,687,687,687,687,687,687,687,687,692,695],[700,731,709,719,719,719,719,719,719,719,719,719,719,722,726],[732,761,737,751,751,751,751,751,751,751,751,751,751,754,757],[764,790,768,783,783,783,783,783,783,783,783,783,783,785,788],[796,816,797,805,805,805,805,805,805,805,805,805,805,813,818],[828,846,828,821,821,821,821,821,821,821,821,821,821,839,850],[860,874,858,851,851,851,851,851,851,851,851,851,851,868,882],[892,903,887,872,872,872,872,872,872,872,872,872,872,898,914],[924,932,918,904,904,904,904,904,904,904,904,904,904,926,944],[956,960,947,936,936,936,936,936,936,936,936,936,936,956,976],[988,987,979,970,970,970,970,970,970,970,970,970,970,987,1008],[1015,1018,1011,992,992,992,992,992,992,992,992,992,992,1016,1040],[1047,1052,1043,1021,1021,1021,1021,1021,1021,1021,1021,1021,1021,1045,1071],[1079,1079,1075,1053,1053,1053,1053,1053,1053,1053,1053,1053,1053,1076,1098],[1111,1110,1107,1085,1085,1085,1085,1085,1085,1085,1085,1085,1085,1105,1126],[1143,1138,1139,1117,1117,1117,1117,1117,1117,1117,1117,1117,1117,1136,1148],[1167,1167,1167,1149,1149,1149,1149,1149,1149,1149,1149,1149,1149,1166,1167],[1183,1183,1183,1181,1181,1181,1181,1181,1181,1181,1181,1181,1181,1183,1183],[1199,1199,1199,1199,1199,1199,1199,1199,1199,1199,1199,1199,1199,1199,1199],[1215,1215,1215,1215,1215,1215,1215,1215,1215,1215,1215,1215,1215,1215,1215],[1231,1231,1231,1231,1231,1231,1231,1231,1231,1231,1231,1231,1231,1231,1231],[1247,1247,1247,1247,1247,1247,1247,1247,1247,1247,1247,1247,1247,1247,1247],[1263,1263,1263,1263,1263,1263,1263,1263,1263,1263,1263,1263,1263,1263,1263],[1279,1279,1279,1279,1279,1279,1279,1279,1279,1279,1279,1279,1279,1279,1279],[1295,1295,1295,1295,1295,1295,1295,1295,1295,1295,1295,1295,1295,1295,1295],[1311,1311,1311,1311,1311,1311,1311,1311,1311,1311,1311,1311,1311,1311,1311],[1327,1327,1327,1327,1327,1327,1327,1327,1327,1327,1327,1327,1327,1327,1327],[1343,1343,1343,1343,1343,1343,1343,1343,1343,1343,1343,1343,1343,1343,1343],[1359,1359,1359,1359,1359,1359,1359,1359,1359,1359,1359,1359,1359,1359,1359],[1375,1375,1375,1375,1375,1375,1375,1375,1375,1375,1375,1375,1375,1375,1375],[1391,1391,1391,1391,1391,1391,1391,1391,1391,1391,1391,1391,1391,1391,1391],[1407,1407,1407,1407,1407,1407,1407,1407,1407,1407,1407,1407,1407,1407,1407],[1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423],[1439,1439,1439,1439,1439,1439,1439,1439,1439,1439,1439,1439,1439,1439,1439],[1455,1455,1455,1455,1455,1455,1455,1455,1455,1455,1455,1455,1455,1455,1455],[1471,1471,1471,1471,1471,1471,1471,1471,1471,1471,1471,1471,1471,1471,1471],[1487,1487,1487,1487,1487,1487,1487,1487,1487,1487,1487,1487,1487,1487,1487],[1503,1503,1503,1503,1503,1503,1503,1503,1503,1503,1503,1503,1503,1503,1503],[1519,1519,1519,1519,1519,1519,1519,1519,1519,1519,1519,1519,1519,1519,1519],[1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535,1535],[1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551],[1567,1567,1567,1567,1567,1567,1567,1567,1567,1567,1567,1567,1567,1567,1567],[1583,1583,1583,1583,1583,1583,1583,1583,1583,1583,1583,1583,1583,1583,1583],[1599,1599,1599,1599,1599,1599,1599,1599,1599,1599,1599,1599,1599,1599,1599],[1615,1615,1615,1615,1615,1615,1615,1615,1615,1615,1615,1615,1615,1615,1615],[1631,1631,1631,1631,1631,1631,1631,1631,1631,1631,1631,1631,1631,1631,1631],[1647,1647,1647,1647,1647,1647,1647,1647,1647,1647,1647,1647,1647,1647,1647],[1663,1663,1663,1663,1663,1663,1663,1663,1663,1663,1663,1663,1663,1663,1663],[1679,1679,1679,1679,1679,1679,1679,1679,1679,1679,1679,1679,1679,1679,1679],[1695,1695,1695,1695,1695,1695,1695,1695,1695,1695,1695,1695,1695,1695,1695],[1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711],[1727,1727,1727,1727,1727,1727,1727,1727,1727,1727,1727,1727,1727,1727,1727],[1743,1743,1743,1743,1743,1743,1743,1743,1743,1743,1743,1743,1743,1743,1743],[1759,1759,1759,1759,1759,1759,1759,1759,1759,1759,1759,1759,1759,1759,1759],[1775,1775,1775,1775,1775,1775,1775,1775,1775,1775,1775,1775,1775,1775,1775],[1791,1791,1791,1791,1791,1791,1791,1791,1791,1791,1791,1791,1791,1791,1791],[1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807],[1823,1823,1823,1823,1823,1823,1823,1823,1823,1823,1823,1823,1823,1823,1823],[1839,1839,1839,1839,1839,1839,1839,1839,1839,1839,1839,1839,1839,1839,1839],[1855,1855,1855,1855,1855,1855,1855,1855,1855,1855,1855,1855,1855,1855,1855],[1871,1871,1871,1871,1871,1871,1871,1871,1871,1871,1871,1871,1871,1871,1871],[1887,1887,1887,1887,1887,1887,1887,1887,1887,1887,1887,1887,1887,1887,1887],[1903,1903,1903,1903,1903,1903,1903,1903,1903,1903,1903,1903,1903,1903,1903],[1919,1919,1919,1919,1919,1919,1919,1919,1919,1919,1919,1919,1919,1919,1919],[1935,1935,1935,1935,1935,1935,1935,1935,1935,1935,1935,1935,1935,1935,1935],[1951,1951,1951,1951,1951,1951,1951,1951,1951,1951,1951,1951,1951,1951,1951],[1967,1967,1967,1967,1967,1967,1967,1967,1967,1967,1967,1967,1967,1967,1967],[1983,1983,1983,1983,1983,1983,1983,1983,1983,1983,1983,1983,1983,1983,1983],[1999,1999,1999,1999,1999,1999,1999,1999,1999,1999,1999,1999,1999,1999,1999],[2015,2015,2015,2015,2015,2015,2015,2015,2015,2015,2015,2015,2015,2015,2015],[2031,2031,2031,2031,2031,2031,2031,2031,2031,2031,2031,2031,2031,2031,2031]]}}},"date":{"W":1086,"H":1448,"sets":{"std":{"T":1931,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16],[32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32],[48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48],[64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64],[80,80,80,90,90,90,90,90,90,90,90,90,90,90,90,80,80],[96,96,96,120,120,120,120,120,120,120,120,120,120,120,120,96,96],[112,112,127,152,152,152,152,152,152,152,152,152,152,152,152,112,112],[128,128,159,170,170,170,170,170,170,170,170,170,170,170,170,138,128],[144,144,186,186,186,186,186,186,186,186,186,186,186,186,186,168,144],[160,160,202,202,202,202,202,202,202,202,202,202,202,202,202,200,160],[176,191,218,218,218,218,218,218,218,218,218,218,218,218,218,218,176],[192,223,234,234,234,234,234,234,234,234,234,234,234,234,234,234,202],[208,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,234],[238,266,266,266,266,266,266,266,266,266,266,266,266,266,266,266,265],[264,282,282,282,282,282,282,282,282,282,282,282,282,282,282,282,282],[289,298,298,298,298,298,298,298,298,298,298,298,298,298,298,298,305],[323,322,314,314,314,314,314,314,314,314,314,314,314,314,314,315,333],[355,349,330,341,341,341,341,341,341,341,341,341,341,341,341,344,354],[378,373,346,373,373,373,373,373,373,373,373,373,373,373,373,375,379],[404,403,377,427,427,427,427,427,427,427,427,427,427,427,427,403,408],[426,428,417,463,463,463,463,463,463,463,463,463,463,463,463,432,437],[448,451,454,479,479,479,479,479,479,479,479,479,479,479,479,462,468],[477,478,489,495,495,495,495,495,495,495,495,495,495,495,495,492,493],[503,504,514,511,511,511,511,511,511,511,511,511,511,511,511,515,519],[531,532,534,528,528,528,528,528,528,528,528,528,528,528,528,537,543],[554,557,557,560,560,560,560,560,560,560,560,560,560,560,560,561,570],[583,583,585,576,576,576,576,576,576,576,576,576,576,576,576,591,595],[605,608,610,603,603,603,603,603,603,603,603,603,603,603,603,620,621],[631,637,637,633,633,633,633,633,633,633,633,633,633,633,633,646,647],[658,663,671,677,677,677,677,677,677,677,677,677,677,677,677,675,672],[687,692,699,702,702,702,702,702,702,702,702,702,702,702,702,703,699],[716,720,730,727,727,727,727,727,727,727,727,727,727,727,727,731,727],[742,747,761,788,788,788,788,788,788,788,788,788,788,788,788,767,752],[766,775,791,852,852,852,852,852,852,852,852,852,852,852,852,801,782],[792,800,829,907,907,907,907,907,907,907,907,907,907,907,907,846,811],[819,828,871,923,923,923,923,923,923,923,923,923,923,923,923,894,841],[849,854,921,939,939,939,939,939,939,939,939,939,939,939,939,939,867],[875,890,955,955,955,955,955,955,955,955,955,955,955,955,955,955,898],[902,923,971,971,971,971,971,971,971,971,971,971,971,971,971,971,936],[930,959,987,987,987,987,987,987,987,987,987,987,987,987,987,987,974],[956,997,1003,1003,1003,1003,1003,1003,1003,1003,1003,1003,1003,1003,1003,1003,1003],[978,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019,1019],[1008,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035,1035],[1037,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051,1051],[1064,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067],[1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083,1083],[1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099,1099],[1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115,1115],[1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131,1131],[1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147,1147],[1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163,1163],[1180,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179,1179],[1199,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195,1195],[1222,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211,1211],[1245,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227,1227],[1271,1252,1243,1243,1243,1243,1243,1243,1243,1243,1243,1243,1243,1243,1243,1243,1254],[1294,1283,1259,1259,1259,1259,1259,1259,1259,1259,1259,1259,1259,1259,1259,1259,1280],[1319,1313,1275,1275,1275,1275,1275,1275,1275,1275,1275,1275,1275,1275,1275,1275,1307],[1348,1343,1291,1291,1291,1291,1291,1291,1291,1291,1291,1291,1291,1291,1291,1291,1333],[1374,1372,1317,1307,1307,1307,1307,1307,1307,1307,1307,1307,1307,1307,1307,1320,1360],[1399,1401,1353,1323,1323,1323,1323,1323,1323,1323,1323,1323,1323,1323,1323,1354,1389],[1425,1431,1386,1339,1339,1339,1339,1339,1339,1339,1339,1339,1339,1339,1339,1388,1418],[1452,1463,1423,1369,1369,1369,1369,1369,1369,1369,1369,1369,1369,1369,1369,1423,1447],[1478,1500,1459,1406,1406,1406,1406,1406,1406,1406,1406,1406,1406,1406,1406,1460,1472],[1503,1523,1495,1444,1444,1444,1444,1444,1444,1444,1444,1444,1444,1444,1444,1496,1503],[1528,1539,1527,1477,1477,1477,1477,1477,1477,1477,1477,1477,1477,1477,1477,1530,1532],[1551,1555,1555,1514,1514,1514,1514,1514,1514,1514,1514,1514,1514,1514,1514,1555,1555],[1571,1571,1571,1546,1546,1546,1546,1546,1546,1546,1546,1546,1546,1546,1546,1571,1571],[1587,1587,1587,1578,1578,1578,1578,1578,1578,1578,1578,1578,1578,1578,1578,1587,1587],[1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603],[1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619],[1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635],[1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651],[1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667],[1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683],[1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699],[1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715],[1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731],[1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747],[1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763],[1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779],[1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795],[1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811],[1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827],[1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843],[1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859],[1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875],[1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891],[1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907],[1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923]]},"tall":{"T":2353,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16],[32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32],[48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48],[64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64],[80,80,80,90,90,90,90,90,90,90,90,90,90,90,90,80,80],[96,96,96,120,120,120,120,120,120,120,120,120,120,120,120,96,96],[112,112,127,152,152,152,152,152,152,152,152,152,152,152,152,112,112],[128,128,159,170,170,170,170,170,170,170,170,170,170,170,170,138,128],[144,144,186,186,186,186,186,186,186,186,186,186,186,186,186,168,144],[160,160,202,202,202,202,202,202,202,202,202,202,202,202,202,200,160],[176,191,218,218,218,218,218,218,218,218,218,218,218,218,218,218,176],[192,223,234,234,234,234,234,234,234,234,234,234,234,234,234,234,202],[208,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,234],[238,266,266,266,266,266,266,266,266,266,266,266,266,266,266,266,265],[264,282,282,282,282,282,282,282,282,282,282,282,282,282,282,282,284],[289,298,298,298,298,298,298,298,298,298,298,298,298,298,298,298,312],[327,330,314,314,314,314,314,314,314,314,314,314,314,314,314,315,346],[370,364,330,341,341,341,341,341,341,341,341,341,341,341,341,351,380],[403,395,346,373,373,373,373,373,373,373,373,373,373,373,373,393,410],[435,429,387,471,471,471,471,471,471,471,471,471,471,471,471,432,442],[471,467,445,533,533,533,533,533,533,533,533,533,533,533,533,471,478],[501,504,498,549,549,549,549,549,549,549,549,549,549,549,549,513,510],[532,533,557,565,565,565,565,565,565,565,565,565,565,565,565,553,546],[567,569,584,581,581,581,581,581,581,581,581,581,581,581,581,585,583],[600,600,604,598,598,598,598,598,598,598,598,598,598,598,598,607,613],[632,631,627,630,630,630,630,630,630,630,630,630,630,630,630,631,645],[669,668,656,646,646,646,646,646,646,646,646,646,646,646,646,664,676],[706,705,694,673,673,673,673,673,673,673,673,673,673,673,673,705,715],[737,742,735,719,719,719,719,719,719,719,719,719,719,719,719,744,760],[782,791,774,787,787,787,787,787,787,787,787,787,787,787,787,782,800],[823,828,823,812,812,812,812,812,812,812,812,812,812,812,812,834,850],[860,870,885,837,837,837,837,837,837,837,837,837,837,837,837,890,896],[906,915,945,956,956,956,956,956,956,956,956,956,956,956,956,962,941],[952,961,1003,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1022,983],[992,1002,1067,1170,1170,1170,1170,1170,1170,1170,1170,1170,1170,1170,1170,1093,1023],[1029,1053,1125,1186,1186,1186,1186,1186,1186,1186,1186,1186,1186,1186,1186,1153,1069],[1067,1097,1181,1202,1202,1202,1202,1202,1202,1202,1202,1202,1202,1202,1202,1202,1114],[1111,1138,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1158],[1153,1181,1234,1234,1234,1234,1234,1234,1234,1234,1234,1234,1234,1234,1234,1234,1196],[1181,1220,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1234],[1213,1258,1266,1266,1266,1266,1266,1266,1266,1266,1266,1266,1266,1266,1266,1266,1266],[1239,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282,1282],[1269,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298,1298],[1298,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314,1314],[1325,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330,1330],[1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346,1346],[1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362,1362],[1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378,1378],[1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394,1394],[1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410,1410],[1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426,1426],[1443,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442,1442],[1471,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458,1458],[1503,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474,1474],[1538,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490,1490],[1575,1520,1506,1506,1506,1506,1506,1506,1506,1506,1506,1506,1506,1506,1506,1506,1522],[1613,1577,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1570],[1651,1627,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1610],[1694,1678,1554,1554,1554,1554,1554,1554,1554,1554,1554,1554,1554,1554,1554,1554,1654],[1728,1720,1588,1570,1570,1570,1570,1570,1570,1570,1570,1570,1570,1570,1570,1596,1701],[1762,1767,1655,1586,1586,1586,1586,1586,1586,1586,1586,1586,1586,1586,1586,1660,1732],[1797,1813,1721,1602,1602,1602,1602,1602,1602,1602,1602,1602,1602,1602,1602,1725,1777],[1835,1869,1792,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1782,1818],[1870,1915,1858,1728,1728,1728,1728,1728,1728,1728,1728,1728,1728,1728,1728,1845,1855],[1908,1945,1917,1803,1803,1803,1803,1803,1803,1803,1803,1803,1803,1803,1803,1908,1902],[1939,1961,1949,1869,1869,1869,1869,1869,1869,1869,1869,1869,1869,1869,1869,1952,1947],[1965,1977,1977,1936,1936,1936,1936,1936,1936,1936,1936,1936,1936,1936,1936,1977,1977],[1993,1993,1993,1968,1968,1968,1968,1968,1968,1968,1968,1968,1968,1968,1968,1993,1993],[2009,2009,2009,2000,2000,2000,2000,2000,2000,2000,2000,2000,2000,2000,2000,2009,2009],[2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025],[2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041],[2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057],[2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073],[2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089],[2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105],[2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121],[2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137],[2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153],[2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169],[2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185],[2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201],[2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217],[2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233],[2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249],[2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265],[2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281],[2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297],[2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313],[2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329],[2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345]]}}},"family":{"W":1086,"H":1448,"sets":{"std":{"T":1931,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[17,17,18,22,22,22,22,22,22,22,22,22,22,22,22,21,16],[34,34,36,38,38,38,38,38,38,38,38,38,38,38,38,38,35],[52,51,54,54,54,54,54,54,54,54,54,54,54,54,54,54,54],[68,69,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70],[85,85,86,86,86,86,86,86,86,86,86,86,86,86,86,86,86],[101,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102],[118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118],[134,134,134,134,134,134,134,134,134,134,134,134,134,134,134,134,134],[150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150],[166,166,166,166,166,166,166,166,166,166,166,166,166,166,166,166,166],[182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182],[198,198,198,198,198,198,198,198,198,198,198,198,198,198,198,198,198],[214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,214],[230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230],[246,246,246,246,246,246,246,246,246,246,246,246,246,246,246,246,246],[262,262,262,262,262,262,262,262,262,262,262,262,262,262,262,262,262],[278,278,278,278,278,278,278,278,278,278,278,278,278,278,278,278,278],[294,294,294,294,294,294,294,294,294,294,294,294,294,294,294,294,294],[310,310,310,310,310,310,310,310,310,310,310,310,310,310,310,310,310],[326,326,326,326,326,326,326,326,326,326,326,326,326,326,326,326,326],[342,342,342,342,342,342,342,342,342,342,342,342,342,342,342,342,342],[358,358,358,358,358,358,358,358,358,358,358,358,358,358,358,358,358],[374,374,374,374,374,374,374,374,374,374,374,374,374,374,374,374,379],[394,390,390,390,390,390,390,390,390,390,390,390,390,390,390,392,395],[414,406,406,406,406,406,406,406,406,406,406,406,406,406,406,411,411],[434,428,423,422,422,422,422,422,422,422,422,422,422,422,422,428,427],[455,453,450,453,453,453,453,453,453,453,453,453,453,453,453,452,443],[481,476,474,483,483,483,483,483,483,483,483,483,483,483,483,477,461],[508,505,499,499,499,499,499,499,499,499,499,499,499,499,499,493,485],[540,533,522,515,515,515,515,515,515,515,515,515,515,515,515,513,505],[576,563,547,539,539,539,539,539,539,539,539,539,539,539,539,531,525],[606,601,583,563,563,563,563,563,563,563,563,563,563,563,563,547,542],[642,636,615,579,579,579,579,579,579,579,579,579,579,579,579,563,563],[675,668,649,632,632,632,632,632,632,632,632,632,632,632,632,587,579],[711,703,689,658,658,658,658,658,658,658,658,658,658,658,658,611,595],[748,739,726,701,701,701,701,701,701,701,701,701,701,701,701,627,611],[787,772,762,765,765,765,765,765,765,765,765,765,765,765,765,681,628],[822,812,800,787,787,787,787,787,787,787,787,787,787,787,787,725,656],[850,847,837,805,805,805,805,805,805,805,805,805,805,805,805,766,675],[881,883,871,867,867,867,867,867,867,867,867,867,867,867,867,820,691],[919,911,908,931,931,931,931,931,931,931,931,931,931,931,931,861,749],[947,947,942,973,973,973,973,973,973,973,973,973,973,973,973,900,805],[984,983,975,994,994,994,994,994,994,994,994,994,994,994,994,948,852],[1019,1013,1007,1010,1010,1010,1010,1010,1010,1010,1010,1010,1010,1010,1010,993,902],[1053,1046,1035,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,1022,948],[1086,1074,1059,1042,1042,1042,1042,1042,1042,1042,1042,1042,1042,1042,1042,1048,997],[1116,1105,1090,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1067,1071,1048],[1146,1135,1120,1104,1104,1104,1104,1104,1104,1104,1104,1104,1104,1104,1104,1097,1077],[1171,1163,1152,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1125,1106],[1201,1192,1188,1151,1151,1151,1151,1151,1151,1151,1151,1151,1151,1151,1151,1158,1135],[1230,1220,1211,1187,1187,1187,1187,1187,1187,1187,1187,1187,1187,1187,1187,1186,1165],[1257,1246,1240,1219,1219,1219,1219,1219,1219,1219,1219,1219,1219,1219,1219,1216,1198],[1285,1275,1266,1251,1251,1251,1251,1251,1251,1251,1251,1251,1251,1251,1251,1240,1226],[1314,1299,1292,1283,1283,1283,1283,1283,1283,1283,1283,1283,1283,1283,1283,1264,1255],[1341,1326,1308,1308,1308,1308,1308,1308,1308,1308,1308,1308,1308,1308,1308,1289,1285],[1368,1358,1324,1324,1324,1324,1324,1324,1324,1324,1324,1324,1324,1324,1324,1311,1311],[1395,1390,1351,1340,1340,1340,1340,1340,1340,1340,1340,1340,1340,1340,1340,1338,1341],[1411,1411,1367,1356,1356,1356,1356,1356,1356,1356,1356,1356,1356,1356,1356,1363,1366],[1427,1427,1390,1372,1372,1372,1372,1372,1372,1372,1372,1372,1372,1372,1372,1393,1393],[1443,1443,1422,1399,1399,1399,1399,1399,1399,1399,1399,1399,1399,1399,1399,1424,1422],[1459,1459,1454,1415,1415,1415,1415,1415,1415,1415,1415,1415,1415,1415,1415,1456,1449],[1475,1475,1475,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1441,1475,1475],[1491,1491,1491,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1473,1491,1491],[1507,1507,1507,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1505,1507,1507],[1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523],[1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539],[1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555],[1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571],[1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587],[1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603],[1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619],[1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635],[1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651],[1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667],[1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683],[1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699],[1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715],[1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731],[1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747],[1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763],[1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779],[1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795],[1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811],[1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827],[1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843],[1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859],[1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875],[1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891],[1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907],[1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923]]},"tall":{"T":2353,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[17,17,18,22,22,22,22,22,22,22,22,22,22,22,22,21,16],[34,34,36,38,38,38,38,38,38,38,38,38,38,38,38,38,35],[52,51,54,54,54,54,54,54,54,54,54,54,54,54,54,54,54],[68,69,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70],[85,85,86,86,86,86,86,86,86,86,86,86,86,86,86,86,86],[101,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102],[118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118],[134,134,134,134,134,134,134,134,134,134,134,134,134,134,134,134,134],[150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150],[166,166,166,166,166,166,166,166,166,166,166,166,166,166,166,166,166],[182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182,182],[198,198,198,198,198,198,198,198,198,198,198,198,198,198,198,198,198],[214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,214,214],[230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230,230],[246,246,246,246,246,246,246,246,246,246,246,246,246,246,246,246,246],[262,262,262,262,262,262,262,262,262,262,262,262,262,262,262,262,262],[278,278,278,278,278,278,278,278,278,278,278,278,278,278,278,278,278],[294,294,294,294,294,294,294,294,294,294,294,294,294,294,294,294,294],[310,310,310,310,310,310,310,310,310,310,310,310,310,310,310,310,310],[326,326,326,326,326,326,326,326,326,326,326,326,326,326,326,326,326],[342,342,342,342,342,342,342,342,342,342,342,342,342,342,342,342,342],[358,358,358,358,358,358,358,358,358,358,358,358,358,358,358,358,358],[374,374,374,374,374,374,374,374,374,374,374,374,374,374,374,374,379],[394,390,390,390,390,390,390,390,390,390,390,390,390,390,390,392,395],[416,406,406,406,406,406,406,406,406,406,406,406,406,406,406,411,411],[455,428,423,422,422,422,422,422,422,422,422,422,422,422,422,428,427],[491,453,450,453,453,453,453,453,453,453,453,453,453,453,453,452,443],[531,480,474,483,483,483,483,483,483,483,483,483,483,483,483,477,461],[579,535,499,499,499,499,499,499,499,499,499,499,499,499,499,493,485],[623,584,522,515,515,515,515,515,515,515,515,515,515,515,515,513,505],[666,642,558,539,539,539,539,539,539,539,539,539,539,539,539,531,525],[718,690,625,563,563,563,563,563,563,563,563,563,563,563,563,547,542],[761,744,683,579,579,579,579,579,579,579,579,579,579,579,579,563,563],[810,790,750,683,683,683,683,683,683,683,683,683,683,683,683,587,579],[854,840,803,726,726,726,726,726,726,726,726,726,726,726,726,611,595],[907,887,862,809,809,809,809,809,809,809,809,809,809,809,809,627,611],[953,940,920,937,937,937,937,937,937,937,937,937,937,937,937,733,628],[998,993,985,967,967,967,967,967,967,967,967,967,967,967,967,821,656],[1054,1056,1041,985,985,985,985,985,985,985,985,985,985,985,985,903,675],[1105,1105,1100,1107,1107,1107,1107,1107,1107,1107,1107,1107,1107,1107,1107,999,691],[1154,1151,1158,1235,1235,1235,1235,1235,1235,1235,1235,1235,1235,1235,1235,1076,805],[1198,1204,1220,1319,1319,1319,1319,1319,1319,1319,1319,1319,1319,1319,1319,1146,917],[1249,1252,1284,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1230,1011],[1305,1304,1342,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1311,1108],[1352,1362,1391,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1369,1190],[1404,1412,1416,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1404,1269],[1456,1473,1458,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1423,1434,1357],[1508,1509,1494,1472,1472,1472,1472,1472,1472,1472,1472,1472,1472,1472,1472,1465,1415],[1552,1540,1529,1488,1488,1488,1488,1488,1488,1488,1488,1488,1488,1488,1488,1496,1469],[1594,1573,1570,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1537,1536,1504],[1625,1615,1613,1604,1604,1604,1604,1604,1604,1604,1604,1604,1604,1604,1604,1572,1540],[1664,1653,1657,1636,1636,1636,1636,1636,1636,1636,1636,1636,1636,1636,1636,1619,1578],[1696,1685,1683,1668,1668,1668,1668,1668,1668,1668,1668,1668,1668,1668,1668,1657,1614],[1734,1717,1714,1705,1705,1705,1705,1705,1705,1705,1705,1705,1705,1705,1705,1681,1649],[1763,1748,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1706,1693],[1790,1780,1746,1746,1746,1746,1746,1746,1746,1746,1746,1746,1746,1746,1746,1733,1728],[1817,1812,1773,1762,1762,1762,1762,1762,1762,1762,1762,1762,1762,1762,1762,1760,1760],[1833,1833,1789,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1778,1785,1787],[1849,1849,1812,1794,1794,1794,1794,1794,1794,1794,1794,1794,1794,1794,1794,1815,1815],[1865,1865,1844,1821,1821,1821,1821,1821,1821,1821,1821,1821,1821,1821,1821,1846,1844],[1881,1881,1876,1837,1837,1837,1837,1837,1837,1837,1837,1837,1837,1837,1837,1878,1871],[1897,1897,1897,1863,1863,1863,1863,1863,1863,1863,1863,1863,1863,1863,1863,1897,1897],[1913,1913,1913,1895,1895,1895,1895,1895,1895,1895,1895,1895,1895,1895,1895,1913,1913],[1929,1929,1929,1927,1927,1927,1927,1927,1927,1927,1927,1927,1927,1927,1927,1929,1929],[1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945,1945],[1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961,1961],[1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977],[1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993,1993],[2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009,2009],[2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025],[2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041],[2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057],[2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073],[2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089],[2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105],[2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121],[2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137],[2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153],[2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169],[2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185],[2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201],[2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217],[2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233],[2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249],[2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265],[2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281],[2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297],[2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313],[2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329],[2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345]]}}},"wedding":{"W":1031,"H":1526,"sets":{"std":{"T":1833,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[19,21,16,16,16,16,16,16,16,16,16,16,16,16,16,17,23],[37,43,32,32,32,32,32,32,32,32,32,32,32,32,32,35,46],[53,59,54,48,48,48,48,48,48,48,48,48,48,48,57,55,63],[78,75,76,66,66,66,66,66,66,66,66,66,66,66,73,79,84],[109,104,100,89,89,89,89,89,89,89,89,89,89,89,89,103,116],[141,136,121,105,105,105,105,105,105,105,105,105,105,105,105,127,138],[171,167,148,136,136,136,136,136,136,136,136,136,136,136,123,152,170],[187,185,180,168,168,168,168,168,168,168,168,168,168,168,155,179,196],[210,203,198,200,200,200,200,200,200,200,200,200,200,200,184,201,215],[228,223,217,219,219,219,219,219,219,219,219,219,219,219,211,219,231],[246,243,235,235,235,235,235,235,235,235,235,235,235,235,235,240,249],[262,260,251,251,251,251,251,251,251,251,251,251,251,251,251,261,266],[278,278,270,267,267,267,267,267,267,267,267,267,267,267,267,281,282],[294,294,291,283,283,283,283,283,283,283,283,283,283,283,283,299,298],[310,310,314,304,304,304,304,304,304,304,304,304,304,304,305,316,316],[326,328,333,336,336,336,336,336,336,336,336,336,336,336,332,336,335],[344,346,353,366,366,366,366,366,366,366,366,366,366,366,359,356,351],[362,374,374,386,386,386,386,386,386,386,386,386,386,386,378,376,375],[388,394,400,402,402,402,402,402,402,402,402,402,402,402,402,392,394],[411,412,418,418,418,418,418,418,418,418,418,418,418,418,418,408,412],[430,431,434,434,434,434,434,434,434,434,434,434,434,434,434,425,428],[447,449,450,450,450,450,450,450,450,450,450,450,450,450,450,443,444],[466,466,466,466,466,466,466,466,466,466,466,466,466,466,466,466,460],[486,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482,477],[502,498,498,498,498,498,498,498,498,498,498,498,498,498,498,498,498],[518,514,514,514,514,514,514,514,514,514,514,514,514,514,514,514,514],[534,530,530,530,530,530,530,530,530,530,530,530,530,530,530,530,530],[550,550,546,546,546,546,546,546,546,546,546,546,546,546,546,546,546],[570,566,562,562,562,562,562,562,562,562,562,562,562,562,562,564,574],[591,582,578,578,578,578,578,578,578,578,578,578,578,578,578,587,606],[611,603,594,594,594,594,594,594,594,594,594,594,594,594,594,608,631],[636,624,626,610,610,610,610,610,610,610,610,610,610,610,620,629,648],[652,649,646,626,626,626,626,626,626,626,626,626,626,626,643,652,668],[668,673,665,654,654,654,654,654,654,654,654,654,654,654,665,679,684],[686,690,683,686,686,686,686,686,686,686,686,686,686,686,685,697,700],[709,709,705,704,704,704,704,704,704,704,704,704,704,704,711,714,716],[729,727,722,720,720,720,720,720,720,720,720,720,720,720,731,737,732],[746,753,750,749,749,749,749,749,749,749,749,749,749,749,749,756,748],[776,770,769,766,766,766,766,766,766,766,766,766,766,766,775,774,769],[795,786,787,782,782,782,782,782,782,782,782,782,782,782,791,792,793],[811,803,806,812,812,812,812,812,812,812,812,812,812,812,813,809,821],[827,824,822,834,834,834,834,834,834,834,834,834,834,834,831,831,848],[843,848,848,850,850,850,850,850,850,850,850,850,850,850,847,853,867],[863,866,866,866,866,866,866,866,866,866,866,866,866,866,869,871,886],[886,884,882,882,882,882,882,882,882,882,882,882,882,882,886,897,906],[904,905,905,902,902,902,902,902,902,902,902,902,902,902,902,919,923],[920,928,929,918,918,918,918,918,918,918,918,918,918,918,918,939,942],[947,946,948,939,939,939,939,939,939,939,939,939,939,939,938,959,960],[968,964,964,971,971,971,971,971,971,971,971,971,971,971,970,975,977],[991,984,986,1001,1001,1001,1001,1001,1001,1001,1001,1001,1001,1001,998,999,999],[1007,1002,1014,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017,1019],[1025,1024,1033,1033,1033,1033,1033,1033,1033,1033,1033,1033,1033,1033,1033,1034,1036],[1055,1048,1049,1049,1049,1049,1049,1049,1049,1049,1049,1049,1049,1049,1049,1052,1054],[1080,1076,1065,1065,1065,1065,1065,1065,1065,1065,1065,1065,1065,1065,1065,1069,1081],[1107,1100,1083,1081,1081,1081,1081,1081,1081,1081,1081,1081,1081,1081,1085,1092,1099],[1132,1123,1106,1097,1097,1097,1097,1097,1097,1097,1097,1097,1097,1097,1111,1115,1118],[1150,1146,1126,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1131,1136,1137],[1179,1166,1155,1152,1152,1152,1152,1152,1152,1152,1152,1152,1152,1152,1154,1158,1158],[1206,1196,1183,1174,1174,1174,1174,1174,1174,1174,1174,1174,1174,1174,1184,1181,1178],[1232,1218,1212,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190,1200,1200,1202],[1261,1246,1234,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1218,1226,1232,1223],[1282,1270,1259,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1250,1244,1250,1246],[1314,1296,1285,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1281,1269,1268,1270],[1331,1316,1308,1306,1306,1306,1306,1306,1306,1306,1306,1306,1306,1306,1297,1298,1292],[1347,1337,1327,1322,1322,1322,1322,1322,1322,1322,1322,1322,1322,1322,1320,1317,1312],[1363,1361,1349,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1345,1342,1335,1331],[1379,1379,1372,1365,1365,1365,1365,1365,1365,1365,1365,1365,1365,1365,1358,1355,1353],[1395,1395,1395,1381,1381,1381,1381,1381,1381,1381,1381,1381,1381,1381,1380,1379,1374],[1411,1411,1411,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1409,1402,1398,1393],[1427,1427,1427,1427,1427,1427,1427,1427,1427,1427,1427,1427,1427,1427,1423,1419,1411],[1443,1443,1443,1443,1443,1443,1443,1443,1443,1443,1443,1443,1443,1443,1443,1439,1431],[1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1459,1456,1455],[1475,1475,1475,1475,1475,1475,1475,1475,1475,1475,1475,1475,1475,1475,1475,1474,1474],[1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491,1491],[1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507,1507],[1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523,1523],[1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539,1539],[1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555,1555],[1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571,1571],[1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587,1587],[1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603,1603],[1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619],[1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635],[1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651],[1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667],[1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683],[1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699],[1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715],[1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731],[1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747],[1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763],[1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779],[1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795],[1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811],[1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827]]},"tall":{"T":2234,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[26,22,16,16,16,16,16,16,16,16,16,16,16,16,16,22,40],[44,49,33,32,32,32,32,32,32,32,32,32,32,32,32,44,68],[60,67,58,48,48,48,48,48,48,48,48,48,48,48,72,71,90],[101,90,92,70,70,70,70,70,70,70,70,70,70,70,88,100,120],[157,145,127,104,104,104,104,104,104,104,104,104,104,104,104,143,156],[216,209,157,120,120,120,120,120,120,120,120,120,120,120,120,179,184],[267,255,201,176,176,176,176,176,176,176,176,176,176,176,144,214,235],[283,277,257,231,231,231,231,231,231,231,231,231,231,231,200,244,272],[319,302,283,294,294,294,294,294,294,294,294,294,294,294,247,267,296],[339,324,310,319,319,319,319,319,319,319,319,319,319,319,299,294,313],[358,353,333,335,335,335,335,335,335,335,335,335,335,335,335,325,336],[374,372,351,351,351,351,351,351,351,351,351,351,351,351,351,351,353],[390,390,371,367,367,367,367,367,367,367,367,367,367,367,367,381,373],[406,406,397,383,383,383,383,383,383,383,383,383,383,383,383,403,397],[422,422,426,409,409,409,409,409,409,409,409,409,409,409,408,423,420],[439,444,454,453,453,453,453,453,453,453,453,453,453,453,452,450,442],[457,470,477,498,498,498,498,498,498,498,498,498,498,498,493,476,458],[478,505,506,530,530,530,530,530,530,530,530,530,530,530,521,498,495],[521,529,544,546,546,546,546,546,546,546,546,546,546,546,546,519,524],[551,552,562,562,562,562,562,562,562,562,562,562,562,562,562,538,542],[572,572,578,578,578,578,578,578,578,578,578,578,578,578,578,565,558],[589,593,594,594,594,594,594,594,594,594,594,594,594,594,594,587,575],[608,610,610,610,610,610,610,610,610,610,610,610,610,610,610,610,591],[633,626,626,626,626,626,626,626,626,626,626,626,626,626,626,626,616],[649,642,642,642,642,642,642,642,642,642,642,642,642,642,642,642,642],[665,658,658,658,658,658,658,658,658,658,658,658,658,658,658,658,658],[681,674,674,674,674,674,674,674,674,674,674,674,674,674,674,674,674],[697,698,690,690,690,690,690,690,690,690,690,690,690,690,690,692,690],[726,721,706,706,706,706,706,706,706,706,706,706,706,706,706,718,734],[748,746,722,722,722,722,722,722,722,722,722,722,722,722,722,750,795],[785,774,738,738,738,738,738,738,738,738,738,738,738,738,738,778,829],[822,801,795,754,754,754,754,754,754,754,754,754,754,754,780,811,859],[838,831,828,770,770,770,770,770,770,770,770,770,770,770,815,845,885],[855,864,857,818,818,818,818,818,818,818,818,818,818,818,854,875,901],[885,890,882,882,882,882,882,882,882,882,882,882,882,882,884,907,917],[914,922,910,904,904,904,904,904,904,904,904,904,904,904,911,933,933],[947,942,931,920,920,920,920,920,920,920,920,920,920,920,939,956,949],[965,975,964,975,975,975,975,975,975,975,975,975,975,975,966,981,965],[1015,996,994,994,994,994,994,994,994,994,994,994,994,994,1003,1001,993],[1034,1015,1018,1010,1010,1010,1010,1010,1010,1010,1010,1010,1010,1010,1019,1025,1033],[1050,1040,1046,1056,1056,1056,1056,1056,1056,1056,1056,1056,1056,1056,1051,1046,1072],[1066,1064,1068,1088,1088,1088,1088,1088,1088,1088,1088,1088,1088,1088,1075,1074,1109],[1082,1095,1099,1104,1104,1104,1104,1104,1104,1104,1104,1104,1104,1104,1094,1104,1134],[1104,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1120,1124,1129,1159],[1142,1140,1136,1136,1136,1136,1136,1136,1136,1136,1136,1136,1136,1136,1143,1161,1185],[1166,1169,1164,1159,1159,1159,1159,1159,1159,1159,1159,1159,1159,1159,1159,1194,1202],[1182,1193,1194,1175,1175,1175,1175,1175,1175,1175,1175,1175,1175,1175,1175,1217,1221],[1210,1211,1214,1202,1202,1202,1202,1202,1202,1202,1202,1202,1202,1202,1198,1239,1241],[1235,1232,1235,1244,1244,1244,1244,1244,1244,1244,1244,1244,1244,1244,1250,1260,1264],[1264,1254,1268,1300,1300,1300,1300,1300,1300,1300,1300,1300,1300,1300,1293,1293,1295],[1280,1281,1306,1316,1316,1316,1316,1316,1316,1316,1316,1316,1316,1316,1316,1312,1320],[1303,1311,1332,1332,1332,1332,1332,1332,1332,1332,1332,1332,1332,1332,1332,1337,1349],[1343,1340,1348,1348,1348,1348,1348,1348,1348,1348,1348,1348,1348,1348,1348,1365,1373],[1381,1384,1364,1364,1364,1364,1364,1364,1364,1364,1364,1364,1364,1364,1364,1391,1412],[1427,1418,1388,1380,1380,1380,1380,1380,1380,1380,1380,1380,1380,1380,1392,1417,1436],[1465,1452,1426,1396,1396,1396,1396,1396,1396,1396,1396,1396,1396,1396,1441,1446,1455],[1486,1484,1456,1433,1433,1433,1433,1433,1433,1433,1433,1433,1433,1433,1461,1475,1484],[1534,1509,1489,1492,1492,1492,1492,1492,1492,1492,1492,1492,1492,1492,1497,1504,1505],[1571,1549,1531,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1522,1532,1533,1529],[1604,1584,1565,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1538,1548,1559,1553],[1647,1623,1601,1572,1572,1572,1572,1572,1572,1572,1572,1572,1572,1572,1593,1592,1580],[1672,1651,1628,1618,1618,1618,1618,1618,1618,1618,1618,1618,1618,1618,1621,1618,1614],[1715,1682,1666,1661,1661,1661,1661,1661,1661,1661,1661,1661,1661,1661,1646,1643,1643],[1732,1709,1697,1697,1697,1697,1697,1697,1697,1697,1697,1697,1697,1697,1676,1678,1671],[1748,1734,1718,1713,1713,1713,1713,1713,1713,1713,1713,1713,1713,1713,1712,1699,1693],[1764,1761,1740,1737,1737,1737,1737,1737,1737,1737,1737,1737,1737,1737,1734,1722,1716],[1780,1780,1767,1757,1757,1757,1757,1757,1757,1757,1757,1757,1757,1757,1750,1746,1740],[1796,1796,1795,1773,1773,1773,1773,1773,1773,1773,1773,1773,1773,1773,1777,1771,1762],[1812,1812,1811,1810,1810,1810,1810,1810,1810,1810,1810,1810,1810,1810,1799,1793,1785],[1828,1828,1828,1828,1828,1828,1828,1828,1828,1828,1828,1828,1828,1828,1821,1815,1805],[1844,1844,1844,1844,1844,1844,1844,1844,1844,1844,1844,1844,1844,1844,1844,1836,1826],[1860,1860,1860,1860,1860,1860,1860,1860,1860,1860,1860,1860,1860,1860,1860,1856,1852],[1876,1876,1876,1876,1876,1876,1876,1876,1876,1876,1876,1876,1876,1876,1876,1874,1874],[1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1892,1891],[1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908,1908],[1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924,1924],[1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940,1940],[1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956,1956],[1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972,1972],[1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988,1988],[2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004],[2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020,2020],[2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036,2036],[2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052,2052],[2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068,2068],[2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084,2084],[2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100,2100],[2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116,2116],[2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132,2132],[2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148,2148],[2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164,2164],[2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180,2180],[2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196,2196],[2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212,2212],[2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228,2228]]}}},"venues":{"W":1086,"H":1448,"sets":{"std":{"T":1931,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[26,27,32,44,44,44,44,44,44,44,44,44,44,44,44,33,28],[57,62,69,89,89,89,89,89,89,89,89,89,89,89,89,64,60],[87,92,109,135,135,135,135,135,135,135,135,135,135,135,135,101,92],[119,122,137,190,190,190,190,190,190,190,190,190,190,190,190,134,119],[149,153,174,216,216,216,216,216,216,216,216,216,216,216,216,170,148],[175,178,207,232,232,232,232,232,232,232,232,232,232,232,232,206,177],[201,206,243,248,248,248,248,248,248,248,248,248,248,248,248,243,210],[230,237,264,264,264,264,264,264,264,264,264,264,264,264,264,264,237],[256,264,280,280,280,280,280,280,280,280,280,280,280,280,280,280,264],[286,294,296,296,296,296,296,296,296,296,296,296,296,296,296,296,292],[308,314,313,312,312,312,312,312,312,312,312,312,312,312,312,313,313],[329,333,333,328,328,328,328,328,328,328,328,328,328,328,328,331,335],[351,354,353,344,344,344,344,344,344,344,344,344,344,344,344,356,358],[373,374,374,385,385,385,385,385,385,385,385,385,385,385,385,378,379],[395,394,399,423,423,423,423,423,423,423,423,423,423,423,423,401,399],[416,416,421,439,439,439,439,439,439,439,439,439,439,439,439,426,420],[435,435,452,455,455,455,455,455,455,455,455,455,455,455,455,451,441],[455,456,471,471,471,471,471,471,471,471,471,471,471,471,471,471,461],[474,477,487,487,487,487,487,487,487,487,487,487,487,487,487,487,481],[491,501,503,503,503,503,503,503,503,503,503,503,503,503,503,503,500],[514,519,519,519,519,519,519,519,519,519,519,519,519,519,519,519,519],[535,535,535,535,535,535,535,535,535,535,535,535,535,535,535,535,535],[551,551,551,551,551,551,551,551,551,551,551,551,551,551,551,551,551],[567,567,567,567,567,567,567,567,567,567,567,567,567,567,567,567,567],[583,583,583,583,583,583,583,583,583,583,583,583,583,583,583,583,583],[599,599,599,599,599,599,599,599,599,599,599,599,599,599,599,599,599],[615,615,615,615,615,615,615,615,615,615,615,615,615,615,615,615,615],[631,631,631,631,631,631,631,631,631,631,631,631,631,631,631,631,631],[647,647,647,647,647,647,647,647,647,647,647,647,647,647,647,647,647],[663,663,663,663,663,663,663,663,663,663,663,663,663,663,663,663,663],[679,679,679,679,679,679,679,679,679,679,679,679,679,679,679,679,679],[698,695,695,695,695,695,695,695,695,695,695,695,695,695,695,695,695],[717,711,711,711,711,711,711,711,711,711,711,711,711,711,711,711,711],[739,727,727,727,727,727,727,727,727,727,727,727,727,727,727,727,727],[761,746,743,743,743,743,743,743,743,743,743,743,743,743,743,743,747],[784,776,759,759,759,759,759,759,759,759,759,759,759,759,759,759,768],[804,799,775,775,775,775,775,775,775,775,775,775,775,775,775,775,797],[828,824,791,791,791,791,791,791,791,791,791,791,791,791,791,791,826],[849,846,812,807,807,807,807,807,807,807,807,807,807,807,807,817,848],[870,870,853,823,823,823,823,823,823,823,823,823,823,823,823,850,868],[892,893,886,839,839,839,839,839,839,839,839,839,839,839,839,884,894],[914,915,911,873,873,873,873,873,873,873,873,873,873,873,873,909,917],[935,936,936,937,937,937,937,937,937,937,937,937,937,937,937,936,940],[958,959,959,970,970,970,970,970,970,970,970,970,970,970,970,957,959],[978,978,982,986,986,986,986,986,986,986,986,986,986,986,986,980,979],[1000,1001,1003,1002,1002,1002,1002,1002,1002,1002,1002,1002,1002,1002,1002,1002,1000],[1021,1021,1024,1018,1018,1018,1018,1018,1018,1018,1018,1018,1018,1018,1018,1023,1022],[1041,1043,1046,1043,1043,1043,1043,1043,1043,1043,1043,1043,1043,1043,1043,1047,1045],[1064,1064,1070,1093,1093,1093,1093,1093,1093,1093,1093,1093,1093,1093,1093,1070,1066],[1086,1086,1096,1112,1112,1112,1112,1112,1112,1112,1112,1112,1112,1112,1112,1093,1087],[1106,1108,1123,1128,1128,1128,1128,1128,1128,1128,1128,1128,1128,1128,1128,1123,1108],[1129,1129,1144,1144,1144,1144,1144,1144,1144,1144,1144,1144,1144,1144,1144,1144,1132],[1148,1152,1160,1160,1160,1160,1160,1160,1160,1160,1160,1160,1160,1160,1160,1160,1153],[1168,1175,1176,1176,1176,1176,1176,1176,1176,1176,1176,1176,1176,1176,1176,1176,1172],[1191,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192,1192],[1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208,1208],[1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224,1224],[1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240,1240],[1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256,1256],[1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272,1272],[1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288],[1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304,1304],[1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320,1320],[1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336],[1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352,1352],[1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368,1368],[1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384,1384],[1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400,1400],[1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416,1416],[1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432,1432],[1451,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448,1448],[1471,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464],[1491,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480,1480],[1513,1503,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1504],[1535,1529,1512,1512,1512,1512,1512,1512,1512,1512,1512,1512,1512,1512,1512,1512,1528],[1559,1552,1528,1528,1528,1528,1528,1528,1528,1528,1528,1528,1528,1528,1528,1528,1552],[1585,1577,1544,1544,1544,1544,1544,1544,1544,1544,1544,1544,1544,1544,1544,1544,1575],[1609,1603,1569,1560,1560,1560,1560,1560,1560,1560,1560,1560,1560,1560,1560,1572,1600],[1634,1629,1602,1576,1576,1576,1576,1576,1576,1576,1576,1576,1576,1576,1576,1603,1627],[1657,1653,1634,1592,1592,1592,1592,1592,1592,1592,1592,1592,1592,1592,1592,1634,1653],[1683,1680,1663,1621,1621,1621,1621,1621,1621,1621,1621,1621,1621,1621,1621,1665,1680],[1708,1705,1690,1653,1653,1653,1653,1653,1653,1653,1653,1653,1653,1653,1653,1692,1706],[1731,1729,1716,1685,1685,1685,1685,1685,1685,1685,1685,1685,1685,1685,1685,1721,1731],[1757,1754,1745,1717,1717,1717,1717,1717,1717,1717,1717,1717,1717,1717,1717,1747,1756],[1786,1782,1774,1750,1750,1750,1750,1750,1750,1750,1750,1750,1750,1750,1750,1776,1782],[1812,1811,1803,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1783,1805,1809],[1837,1840,1833,1817,1817,1817,1817,1817,1817,1817,1817,1817,1817,1817,1817,1833,1836],[1868,1865,1860,1850,1850,1850,1850,1850,1850,1850,1850,1850,1850,1850,1850,1862,1864],[1892,1892,1888,1884,1884,1884,1884,1884,1884,1884,1884,1884,1884,1884,1884,1890,1890],[1920,1919,1918,1916,1916,1916,1916,1916,1916,1916,1916,1916,1916,1916,1916,1918,1918]]},"tall":{"T":2353,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[30,32,36,55,55,55,55,55,55,55,55,55,55,55,55,39,32],[67,74,86,118,118,118,118,118,118,118,118,118,118,118,118,75,68],[101,110,129,180,180,180,180,180,180,180,180,180,180,180,180,130,106],[137,142,181,242,242,242,242,242,242,242,242,242,242,242,242,167,140],[174,176,219,268,268,268,268,268,268,268,268,268,268,268,268,216,177],[204,215,258,284,284,284,284,284,284,284,284,284,284,284,284,254,210],[239,251,295,300,300,300,300,300,300,300,300,300,300,300,300,295,255],[275,283,316,316,316,316,316,316,316,316,316,316,316,316,316,316,283],[301,312,332,332,332,332,332,332,332,332,332,332,332,332,332,332,312],[332,345,348,348,348,348,348,348,348,348,348,348,348,348,348,348,344],[356,366,365,364,364,364,364,364,364,364,364,364,364,364,364,365,365],[382,393,395,380,380,380,380,380,380,380,380,380,380,380,380,391,393],[407,418,418,396,396,396,396,396,396,396,396,396,396,396,396,416,418],[438,442,444,454,454,454,454,454,454,454,454,454,454,454,454,442,439],[464,464,469,502,502,502,502,502,502,502,502,502,502,502,502,471,466],[485,486,500,518,518,518,518,518,518,518,518,518,518,518,518,498,487],[506,506,531,534,534,534,534,534,534,534,534,534,534,534,534,530,510],[527,529,550,550,550,550,550,550,550,550,550,550,550,550,550,550,533],[546,556,566,566,566,566,566,566,566,566,566,566,566,566,566,566,555],[570,580,582,582,582,582,582,582,582,582,582,582,582,582,582,582,578],[593,598,598,598,598,598,598,598,598,598,598,598,598,598,598,598,598],[614,614,614,614,614,614,614,614,614,614,614,614,614,614,614,614,614],[630,630,630,630,630,630,630,630,630,630,630,630,630,630,630,630,630],[646,646,646,646,646,646,646,646,646,646,646,646,646,646,646,646,646],[662,662,662,662,662,662,662,662,662,662,662,662,662,662,662,662,662],[678,678,678,678,678,678,678,678,678,678,678,678,678,678,678,678,678],[694,694,694,694,694,694,694,694,694,694,694,694,694,694,694,694,694],[710,710,710,710,710,710,710,710,710,710,710,710,710,710,710,710,710],[726,726,726,726,726,726,726,726,726,726,726,726,726,726,726,726,726],[742,742,742,742,742,742,742,742,742,742,742,742,742,742,742,742,742],[759,758,758,758,758,758,758,758,758,758,758,758,758,758,758,758,758],[778,774,774,774,774,774,774,774,774,774,774,774,774,774,774,774,774],[797,790,790,790,790,790,790,790,790,790,790,790,790,790,790,790,790],[819,806,806,806,806,806,806,806,806,806,806,806,806,806,806,806,806],[841,826,822,822,822,822,822,822,822,822,822,822,822,822,822,822,827],[864,856,838,838,838,838,838,838,838,838,838,838,838,838,838,838,850],[885,880,854,854,854,854,854,854,854,854,854,854,854,854,854,854,879],[909,905,870,870,870,870,870,870,870,870,870,870,870,870,870,870,908],[930,927,892,886,886,886,886,886,886,886,886,886,886,886,886,899,933],[955,954,934,902,902,902,902,902,902,902,902,902,902,902,902,932,953],[978,978,967,918,918,918,918,918,918,918,918,918,918,918,918,966,979],[1000,1001,996,958,958,958,958,958,958,958,958,958,958,958,958,994,1002],[1021,1022,1022,1022,1022,1022,1022,1022,1022,1022,1022,1022,1022,1022,1022,1021,1025],[1047,1046,1046,1061,1061,1061,1061,1061,1061,1061,1061,1061,1061,1061,1061,1047,1048],[1068,1068,1071,1077,1077,1077,1077,1077,1077,1077,1077,1077,1077,1077,1077,1071,1070],[1091,1091,1094,1093,1093,1093,1093,1093,1093,1093,1093,1093,1093,1093,1093,1094,1097],[1112,1117,1117,1109,1109,1109,1109,1109,1109,1109,1109,1109,1109,1109,1109,1122,1121],[1142,1141,1147,1138,1138,1138,1138,1138,1138,1138,1138,1138,1138,1138,1138,1147,1144],[1165,1165,1171,1203,1203,1203,1203,1203,1203,1203,1203,1203,1203,1203,1203,1172,1166],[1188,1187,1202,1222,1222,1222,1222,1222,1222,1222,1222,1222,1222,1222,1222,1196,1187],[1209,1211,1232,1238,1238,1238,1238,1238,1238,1238,1238,1238,1238,1238,1238,1230,1209],[1232,1234,1254,1254,1254,1254,1254,1254,1254,1254,1254,1254,1254,1254,1254,1254,1235],[1253,1258,1270,1270,1270,1270,1270,1270,1270,1270,1270,1270,1270,1270,1270,1270,1259],[1274,1281,1286,1286,1286,1286,1286,1286,1286,1286,1286,1286,1286,1286,1286,1286,1279],[1297,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302,1302],[1314,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318,1318],[1333,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334,1334],[1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350,1350],[1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366,1366],[1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382,1382],[1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398,1398],[1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414,1414],[1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430],[1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446,1446],[1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462,1462],[1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478,1478],[1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494,1494],[1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510,1510],[1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526,1526],[1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542,1542],[1567,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558,1558],[1607,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574,1574],[1647,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590,1590],[1686,1617,1606,1606,1606,1606,1606,1606,1606,1606,1606,1606,1606,1606,1606,1606,1620],[1724,1665,1622,1622,1622,1622,1622,1622,1622,1622,1622,1622,1622,1622,1622,1622,1668],[1763,1708,1638,1638,1638,1638,1638,1638,1638,1638,1638,1638,1638,1638,1638,1638,1715],[1797,1758,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1654,1760],[1838,1807,1685,1670,1670,1670,1670,1670,1670,1670,1670,1670,1670,1670,1670,1692,1810],[1880,1856,1748,1686,1686,1686,1686,1686,1686,1686,1686,1686,1686,1686,1686,1754,1859],[1926,1900,1808,1702,1702,1702,1702,1702,1702,1702,1702,1702,1702,1702,1702,1816,1898],[1970,1946,1866,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1745,1876,1947],[2012,1991,1920,1809,1809,1809,1809,1809,1809,1809,1809,1809,1809,1809,1809,1930,1990],[2051,2036,1972,1873,1873,1873,1873,1873,1873,1873,1873,1873,1873,1873,1873,1983,2038],[2093,2077,2030,1937,1937,1937,1937,1937,1937,1937,1937,1937,1937,1937,1937,2031,2077],[2132,2122,2087,2003,2003,2003,2003,2003,2003,2003,2003,2003,2003,2003,2003,2084,2124],[2174,2163,2137,2069,2069,2069,2069,2069,2069,2069,2069,2069,2069,2069,2069,2139,2165],[2211,2205,2188,2134,2134,2134,2134,2134,2134,2134,2134,2134,2134,2134,2134,2195,2211],[2256,2250,2236,2200,2200,2200,2200,2200,2200,2200,2200,2200,2200,2200,2200,2244,2254],[2293,2297,2285,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2290,2298],[2341,2335,2336,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2334,2338]]}}},"forever":{"W":1086,"H":1448,"sets":{"std":{"T":1931,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[27,30,29,35,35,35,35,35,35,35,35,35,35,35,35,29,29],[60,60,62,69,69,69,69,69,69,69,69,69,69,69,69,62,58],[90,96,100,104,104,104,104,104,104,104,104,104,104,104,104,98,93],[121,129,135,141,141,141,141,141,141,141,141,141,141,141,141,136,124],[158,162,174,177,177,177,177,177,177,177,177,177,177,177,177,167,159],[188,195,213,212,212,212,212,212,212,212,212,212,212,212,212,205,193],[225,227,243,250,250,250,250,250,250,250,250,250,250,250,250,237,226],[258,262,279,285,285,285,285,285,285,285,285,285,285,285,285,273,260],[285,291,306,321,321,321,321,321,321,321,321,321,321,321,321,305,290],[317,326,342,357,357,357,357,357,357,357,357,357,357,357,357,341,319],[343,353,376,389,389,389,389,389,389,389,389,389,389,389,389,368,347],[376,383,404,422,422,422,422,422,422,422,422,422,422,422,422,399,376],[397,410,424,438,438,438,438,438,438,438,438,438,438,438,438,425,406],[429,436,447,454,454,454,454,454,454,454,454,454,454,454,454,447,430],[455,459,470,470,470,470,470,470,470,470,470,470,470,470,470,470,458],[475,480,486,486,486,486,486,486,486,486,486,486,486,486,486,486,479],[497,499,502,502,502,502,502,502,502,502,502,502,502,502,502,502,499],[515,516,518,518,518,518,518,518,518,518,518,518,518,518,518,518,518],[532,534,534,534,534,534,534,534,534,534,534,534,534,534,534,534,534],[550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550,550],[566,566,566,566,566,566,566,566,566,566,566,566,566,566,566,566,566],[582,582,582,582,582,582,582,582,582,582,582,582,582,582,582,582,582],[598,598,598,598,598,598,598,598,598,598,598,598,598,598,598,598,598],[615,614,614,614,614,614,614,614,614,614,614,614,614,614,614,614,614],[632,630,630,630,630,630,630,630,630,630,630,630,630,630,630,630,630],[648,647,646,646,646,646,646,646,646,646,646,646,646,646,646,646,648],[667,666,662,662,662,662,662,662,662,662,662,662,662,662,662,662,666],[686,684,678,678,678,678,678,678,678,678,678,678,678,678,678,678,685],[706,704,694,694,694,694,694,694,694,694,694,694,694,694,694,694,702],[727,725,717,710,710,710,710,710,710,710,710,710,710,710,710,719,724],[749,747,737,726,726,726,726,726,726,726,726,726,726,726,726,740,744],[767,766,762,742,742,742,742,742,742,742,742,742,742,742,742,762,765],[785,786,786,776,776,776,776,776,776,776,776,776,776,776,776,784,788],[809,809,809,808,808,808,808,808,808,808,808,808,808,808,808,808,807],[827,827,830,840,840,840,840,840,840,840,840,840,840,840,840,829,829],[849,848,853,863,863,863,863,863,863,863,863,863,863,863,863,850,848],[866,867,874,879,879,879,879,879,879,879,879,879,879,879,879,872,867],[886,888,895,895,895,895,895,895,895,895,895,895,895,895,895,893,888],[904,906,911,911,911,911,911,911,911,911,911,911,911,911,911,911,906],[923,925,927,927,927,927,927,927,927,927,927,927,927,927,927,927,925],[945,946,943,943,943,943,943,943,943,943,943,943,943,943,943,943,943],[965,964,959,959,959,959,959,959,959,959,959,959,959,959,959,959,960],[984,982,975,975,975,975,975,975,975,975,975,975,975,975,975,975,979],[1004,1002,991,991,991,991,991,991,991,991,991,991,991,991,991,991,999],[1023,1021,1012,1007,1007,1007,1007,1007,1007,1007,1007,1007,1007,1007,1007,1013,1020],[1043,1043,1037,1023,1023,1023,1023,1023,1023,1023,1023,1023,1023,1023,1023,1034,1040],[1062,1063,1061,1039,1039,1039,1039,1039,1039,1039,1039,1039,1039,1039,1039,1058,1062],[1085,1083,1083,1070,1070,1070,1070,1070,1070,1070,1070,1070,1070,1070,1070,1080,1085],[1104,1106,1105,1102,1102,1102,1102,1102,1102,1102,1102,1102,1102,1102,1102,1104,1105],[1126,1128,1129,1134,1134,1134,1134,1134,1134,1134,1134,1134,1134,1134,1134,1126,1129],[1149,1149,1150,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1150,1149],[1171,1170,1173,1178,1178,1178,1178,1178,1178,1178,1178,1178,1178,1178,1178,1172,1171],[1194,1192,1195,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1195],[1217,1216,1219,1210,1210,1210,1210,1210,1210,1210,1210,1210,1210,1210,1210,1218,1217],[1239,1238,1242,1226,1226,1226,1226,1226,1226,1226,1226,1226,1226,1226,1226,1239,1238],[1261,1261,1265,1257,1257,1257,1257,1257,1257,1257,1257,1257,1257,1257,1257,1262,1261],[1281,1281,1287,1289,1289,1289,1289,1289,1289,1289,1289,1289,1289,1289,1289,1283,1283],[1306,1303,1310,1322,1322,1322,1322,1322,1322,1322,1322,1322,1322,1322,1322,1306,1305],[1325,1326,1331,1338,1338,1338,1338,1338,1338,1338,1338,1338,1338,1338,1338,1329,1327],[1349,1348,1355,1354,1354,1354,1354,1354,1354,1354,1354,1354,1354,1354,1354,1354,1350],[1369,1372,1375,1370,1370,1370,1370,1370,1370,1370,1370,1370,1370,1370,1370,1375,1374],[1395,1396,1400,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1389,1398,1397],[1418,1420,1422,1422,1422,1422,1422,1422,1422,1422,1422,1422,1422,1422,1422,1420,1419],[1443,1441,1447,1454,1454,1454,1454,1454,1454,1454,1454,1454,1454,1454,1454,1443,1442],[1463,1464,1467,1477,1477,1477,1477,1477,1477,1477,1477,1477,1477,1477,1477,1466,1463],[1485,1487,1488,1493,1493,1493,1493,1493,1493,1493,1493,1493,1493,1493,1493,1488,1486],[1506,1508,1513,1518,1518,1518,1518,1518,1518,1518,1518,1518,1518,1518,1518,1510,1509],[1529,1531,1538,1534,1534,1534,1534,1534,1534,1534,1534,1534,1534,1534,1534,1537,1531],[1551,1553,1559,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1550,1560,1553],[1576,1575,1581,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1585,1583,1575],[1597,1596,1603,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1619,1603,1599],[1617,1618,1623,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1635,1624,1618],[1637,1640,1646,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1651,1645,1639],[1658,1661,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1667,1658],[1676,1678,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1683,1680],[1693,1696,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1699,1697],[1713,1714,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715,1715],[1729,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731,1731],[1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747,1747],[1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763,1763],[1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779,1779],[1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795,1795],[1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811,1811],[1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827,1827],[1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843,1843],[1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859,1859],[1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875,1875],[1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891,1891],[1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907,1907],[1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923,1923]]},"tall":{"T":2353,"map":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[31,31,30,36,36,36,36,36,36,36,36,36,36,36,36,31,32],[64,64,66,74,74,74,74,74,74,74,74,74,74,74,74,67,63],[94,100,105,109,109,109,109,109,109,109,109,109,109,109,109,103,98],[126,134,140,146,146,146,146,146,146,146,146,146,146,146,146,141,129],[163,167,179,182,182,182,182,182,182,182,182,182,182,182,182,172,164],[193,200,218,217,217,217,217,217,217,217,217,217,217,217,217,210,198],[230,232,248,255,255,255,255,255,255,255,255,255,255,255,255,242,231],[263,267,284,290,290,290,290,290,290,290,290,290,290,290,290,278,265],[290,296,313,331,331,331,331,331,331,331,331,331,331,331,331,310,295],[322,331,352,375,375,375,375,375,375,375,375,375,375,375,375,346,324],[350,360,392,436,436,436,436,436,436,436,436,436,436,436,436,379,352],[383,390,422,497,497,497,497,497,497,497,497,497,497,497,497,418,381],[407,420,461,513,513,513,513,513,513,513,513,513,513,513,513,460,411],[439,449,507,529,529,529,529,529,529,529,529,529,529,529,529,504,441],[465,477,545,545,545,545,545,545,545,545,545,545,545,545,545,545,477],[490,509,561,561,561,561,561,561,561,561,561,561,561,561,561,561,504],[512,547,577,577,577,577,577,577,577,577,577,577,577,577,577,577,544],[542,581,593,593,593,593,593,593,593,593,593,593,593,593,593,593,582],[568,609,609,609,609,609,609,609,609,609,609,609,609,609,609,609,609],[597,625,625,625,625,625,625,625,625,625,625,625,625,625,625,625,625],[624,641,641,641,641,641,641,641,641,641,641,641,641,641,641,641,641],[653,657,657,657,657,657,657,657,657,657,657,657,657,657,657,657,657],[681,673,673,673,673,673,673,673,673,673,673,673,673,673,673,673,673],[703,689,689,689,689,689,689,689,689,689,689,689,689,689,689,689,689],[728,705,705,705,705,705,705,705,705,705,705,705,705,705,705,705,705],[758,729,721,721,721,721,721,721,721,721,721,721,721,721,721,721,732],[777,764,737,737,737,737,737,737,737,737,737,737,737,737,737,737,758],[796,794,753,753,753,753,753,753,753,753,753,753,753,753,753,753,789],[816,814,769,769,769,769,769,769,769,769,769,769,769,769,769,769,816],[837,835,805,785,785,785,785,785,785,785,785,785,785,785,785,810,838],[859,857,844,801,801,801,801,801,801,801,801,801,801,801,801,847,862],[881,881,872,817,817,817,817,817,817,817,817,817,817,817,817,878,886],[906,907,905,878,878,878,878,878,878,878,878,878,878,878,878,905,909],[931,930,932,942,942,942,942,942,942,942,942,942,942,942,942,930,934],[956,956,964,1006,1006,1006,1006,1006,1006,1006,1006,1006,1006,1006,1006,959,956],[978,978,993,1034,1034,1034,1034,1034,1034,1034,1034,1034,1034,1034,1034,992,979],[1005,1006,1029,1050,1050,1050,1050,1050,1050,1050,1050,1050,1050,1050,1050,1026,1008],[1035,1029,1065,1066,1066,1066,1066,1066,1066,1066,1066,1066,1066,1066,1066,1064,1033],[1067,1052,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1082,1059],[1091,1084,1098,1098,1098,1098,1098,1098,1098,1098,1098,1098,1098,1098,1098,1098,1086],[1118,1115,1114,1114,1114,1114,1114,1114,1114,1114,1114,1114,1114,1114,1114,1114,1113],[1146,1147,1130,1130,1130,1130,1130,1130,1130,1130,1130,1130,1130,1130,1130,1130,1145],[1180,1177,1146,1146,1146,1146,1146,1146,1146,1146,1146,1146,1146,1146,1146,1146,1179],[1208,1202,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1162,1209],[1240,1236,1189,1178,1178,1178,1178,1178,1178,1178,1178,1178,1178,1178,1178,1195,1242],[1277,1265,1237,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1194,1236,1266],[1303,1298,1272,1210,1210,1210,1210,1210,1210,1210,1210,1210,1210,1210,1210,1276,1293],[1329,1325,1302,1261,1261,1261,1261,1261,1261,1261,1261,1261,1261,1261,1261,1307,1321],[1361,1357,1344,1325,1325,1325,1325,1325,1325,1325,1325,1325,1325,1325,1325,1336,1350],[1385,1382,1377,1381,1381,1381,1381,1381,1381,1381,1381,1381,1381,1381,1381,1372,1375],[1415,1413,1409,1431,1431,1431,1431,1431,1431,1431,1431,1431,1431,1431,1431,1403,1410],[1439,1437,1441,1447,1447,1447,1447,1447,1447,1447,1447,1447,1447,1447,1447,1432,1439],[1463,1463,1464,1463,1463,1463,1463,1463,1463,1463,1463,1463,1463,1463,1463,1464,1466],[1488,1488,1496,1479,1479,1479,1479,1479,1479,1479,1479,1479,1479,1479,1479,1490,1495],[1516,1518,1525,1495,1495,1495,1495,1495,1495,1495,1495,1495,1495,1495,1495,1524,1527],[1548,1549,1554,1543,1543,1543,1543,1543,1543,1543,1543,1543,1543,1543,1543,1553,1554],[1579,1576,1584,1588,1588,1588,1588,1588,1588,1588,1588,1588,1588,1588,1588,1589,1585],[1612,1609,1616,1644,1644,1644,1644,1644,1644,1644,1644,1644,1644,1644,1644,1618,1613],[1639,1636,1646,1660,1660,1660,1660,1660,1660,1660,1660,1660,1660,1660,1660,1644,1644],[1663,1662,1673,1676,1676,1676,1676,1676,1676,1676,1676,1676,1676,1676,1676,1674,1670],[1694,1691,1701,1692,1692,1692,1692,1692,1692,1692,1692,1692,1692,1692,1692,1703,1697],[1722,1724,1728,1713,1713,1713,1713,1713,1713,1713,1713,1713,1713,1713,1713,1731,1722],[1747,1748,1757,1761,1761,1761,1761,1761,1761,1761,1761,1761,1761,1761,1761,1758,1750],[1772,1777,1784,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1807,1785,1779],[1803,1809,1817,1837,1837,1837,1837,1837,1837,1837,1837,1837,1837,1837,1837,1812,1807],[1836,1836,1847,1853,1853,1853,1853,1853,1853,1853,1853,1853,1853,1853,1853,1847,1839],[1862,1866,1873,1881,1881,1881,1881,1881,1881,1881,1881,1881,1881,1881,1881,1871,1863],[1887,1891,1900,1897,1897,1897,1897,1897,1897,1897,1897,1897,1897,1897,1897,1899,1891],[1911,1914,1925,1913,1913,1913,1913,1913,1913,1913,1913,1913,1913,1913,1913,1924,1914],[1937,1937,1948,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1977,1950,1936],[1961,1961,1972,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,2041,1978,1961],[1981,1984,2008,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2057,2008,1985],[2003,2007,2054,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2073,2050,2010],[2024,2032,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2089,2033],[2049,2059,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2105,2060],[2069,2091,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2121,2090],[2091,2126,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2137,2126],[2119,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153,2153],[2142,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169,2169],[2171,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185,2185],[2199,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201,2201],[2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217,2217],[2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233,2233],[2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249,2249],[2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265,2265],[2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281,2281],[2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297,2297],[2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313,2313],[2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329,2329],[2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345,2345]]}}}};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,r=document)=>r.querySelector(s);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
+let current=null, started=false, inTransition=false;
+function burst(){}
+/* =================== SOUND =================== */
+const S = (()=>{
+  let ctx, master, rev, muted=false, noiseBuf;
+  function init(){
+    if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; }
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = .9; master.connect(ctx.destination);
+    const len = ctx.sampleRate*2.4, ir = ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    rev = ctx.createConvolver(); rev.buffer = ir; const rg = ctx.createGain(); rg.gain.value=.32; rev.connect(rg).connect(master);
+    noiseBuf = ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate); const nd=noiseBuf.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+  }
+  function out(node,pan=0,wet=.35){
+    const p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    if(p.pan) p.pan.value = Math.max(-1,Math.min(1,pan));
+    node.connect(p); p.connect(master); const w=ctx.createGain(); w.gain.value=wet; p.connect(w); w.connect(rev);
+  }
+  const ok = ()=> ctx && !muted && !document.hidden;
+  function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
+  function chirp(vol=.09,pan=0){
+    if(!ok()) return; let t=ctx.currentTime+.02;
+    const n = Math.floor(rnd(2,6)); const base=rnd(2600,4200);
+    for(let i=0;i<n;i++){
+      const o=ctx.createOscillator(), g=ctx.createGain(), m=ctx.createOscillator(), mg=ctx.createGain();
+      const f0=base*rnd(.85,1.15), d=rnd(.045,.11);
+      o.frequency.setValueAtTime(f0*(Math.random()<.5?.75:1.25),t); o.frequency.exponentialRampToValueAtTime(f0,t+d*.6); o.frequency.exponentialRampToValueAtTime(f0*rnd(.8,1.3),t+d);
+      m.frequency.value=rnd(35,80); mg.gain.value=rnd(120,380); m.connect(mg).connect(o.frequency);
+      env(g,t,.006,vol,d); o.connect(g); out(g,pan,.25); o.start(t); m.start(t); o.stop(t+d+.05); m.stop(t+d+.05);
+      t+=d+rnd(.035,.09);
+    }
+  }
+  function parrot(pan=0){
+    if(!ok()) return; let t=ctx.currentTime+.02;
+    for(let i=0;i<3;i++){const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';
+      o.frequency.setValueAtTime(rnd(1100,1500),t);o.frequency.exponentialRampToValueAtTime(rnd(1800,2300),t+.07);
+      f.type='bandpass';f.frequency.value=2400;f.Q.value=3;env(g,t,.005,.06,.09);o.connect(f).connect(g);out(g,pan,.2);o.start(t);o.stop(t+.12);t+=.11;}
+  }
+  function bell(freq=880,vol=.12,dur=2.4,pan=0){
+    if(!ok()) return; const t=ctx.currentTime+.01;
+    [[1,1],[2,.42],[2.76,.36],[5.4,.2],[8.93,.08]].forEach(([r,a],i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq*r;env(g,t,.004,vol*a,dur/(1+i*.7));o.connect(g);out(g,pan,.5);o.start(t);o.stop(t+dur+.1);});
+  }
+  function chime(){ if(!ok())return; [1046.5,1318.5,1568,2093].forEach((f,i)=>setTimeout(()=>bell(f,.06,2.2,(i-1.5)*.3),i*110)); }
+  function shimmer(){ if(!ok())return; [1568,1760,2093,2349,2637,3136,3520].forEach((f,i)=>setTimeout(()=>bell(f,.035,1.8,(i-3)*.25),i*70)); }
+  function ghungroo(n=7,pan=0){ if(!ok())return; for(let i=0;i<n;i++) setTimeout(()=>bell(rnd(2800,5200),.03,.6,pan+rnd(-.2,.2)),i*rnd(40,90)); }
+  function templeBell(){ bell(523,.13,3.4,0); setTimeout(()=>bell(784,.05,2.5,.2),60); }
+  function gong(pan=-.3){
+    if(!ok())return; const t=ctx.currentTime+.01;
+    [[1,1],[1.49,.6],[2.11,.45],[2.8,.3],[3.43,.2],[4.6,.1]].forEach(([r,a],i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(98*r*1.01,t);o.frequency.linearRampToValueAtTime(98*r,t+1.5);env(g,t,.01,.16*a,4.5/(1+i*.35));o.connect(g);out(g,pan,.55);o.start(t);o.stop(t+5);});
+    noise(.25,800,.08,pan,'lowpass');
+  }
+  function noise(dur,freq,vol,pan=0,type='bandpass',sweep){
+    if(!ok())return; const t=ctx.currentTime+.01, s=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+    s.buffer=noiseBuf; f.type=type; f.frequency.setValueAtTime(freq,t); f.Q.value=.9;
+    if(sweep){f.frequency.exponentialRampToValueAtTime(sweep[0],t+dur*.45);f.frequency.exponentialRampToValueAtTime(sweep[1],t+dur);}
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f).connect(g); out(g,pan,.2); s.start(t,rnd(0,1)); s.stop(t+dur+.05);
+  }
+  const whoosh=()=>noise(1.1,350,.22,0,'bandpass',[2600,500]);
+  const breeze=()=>noise(1.8,500,.05,rnd(-.4,.4),'bandpass',[1400,400]);
+  const wings=(pan=0)=>{ for(let i=0;i<5;i++) setTimeout(()=>noise(.09,1100,.035,pan,'bandpass'),i*85); };
+  function peacock(){
+    if(!ok())return; let t=ctx.currentTime+.02;
+    for(let k=0;k<2;k++){const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),v=ctx.createOscillator(),vg=ctx.createGain();
+      o.type='sawtooth';o.frequency.setValueAtTime(560,t);o.frequency.exponentialRampToValueAtTime(1180,t+.16);o.frequency.exponentialRampToValueAtTime(760,t+.5);
+      v.frequency.value=28;vg.gain.value=40;v.connect(vg).connect(o.frequency);f.type='bandpass';f.frequency.value=1500;f.Q.value=2.5;
+      env(g,t,.03,.07,.48);o.connect(f).connect(g);out(g,.35,.45);o.start(t);v.start(t);o.stop(t+.6);v.stop(t+.6);t+=.62;}
+  }
+  function dha(t,v=.3){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(58,t+.18);env(g,t,.004,v,.32);o.connect(g);out(g,-.15,.2);o.start(t);o.stop(t+.4);}
+  function na(t,v=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(460,t);o.frequency.exponentialRampToValueAtTime(390,t+.08);env(g,t,.002,v,.12);o.connect(g);out(g,.2,.2);o.start(t);o.stop(t+.16);
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),ng=ctx.createGain();s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=3200;env(ng,t,.001,v*.5,.05);s.connect(f).connect(ng);out(ng,.2,.1);s.start(t,rnd(0,1));s.stop(t+.08);}
+  let dholOn=false;
+  function dholak(bars=4,vol=1){
+    if(!ok()||dholOn) return 0; dholOn=true; const step=.15, pat='D.nnDn.nD.nnDnDn'; let t=ctx.currentTime+.05;
+    const len=bars*8; for(let i=0;i<len;i++){const c=pat[i%pat.length]; if(c==='D')dha(t+i*step,.3*vol); if(c==='n')na(t+i*step,.12*vol);}
+    setTimeout(()=>dholOn=false,len*step*1000); return len*step;
+  }
+  function trumpet(pan=-.4){
+    if(!ok())return; const t=ctx.currentTime+.02, o=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain(), v=ctx.createOscillator(), vg=ctx.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(240,t); o.frequency.exponentialRampToValueAtTime(520,t+.25); o.frequency.exponentialRampToValueAtTime(430,t+.75);
+    v.frequency.value=7; vg.gain.value=18; v.connect(vg).connect(o.frequency); f.type='bandpass'; f.frequency.value=900; f.Q.value=1.4;
+    env(g,t,.06,.08,.8); o.connect(f).connect(g); out(g,pan,.5); o.start(t); v.start(t); o.stop(t+.95); v.stop(t+.95);
+  }
+  const rustle=(pan=0)=>{ for(let i=0;i<4;i++) setTimeout(()=>noise(.22,2600,.025,pan,'highpass'),i*90); };
+  function heartbeat(){ if(!ok())return; const t=ctx.currentTime+.01; dha(t,.1); dha(t+.2,.07); }
+  return {init,trumpet,rustle,chirp,parrot,bell,chime,shimmer,ghungroo,templeBell,gong,whoosh,breeze,wings,peacock,dholak,heartbeat,
+    setMuted(m){muted=m; if(master) master.gain.setTargetAtTime(m?0:.9,ctx.currentTime,.1);}};
+})();
+const buzz = p=>{ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
+
+
+
+/* =================== SCENES =================== */
+const SECTIONS = [
+ {id:'us',      label:'Apoorva & Armaan', k:null,       W:941, H:1672},
+ {id:'date',    label:'Save the date',    k:'cal',      W:1086,H:1448, face:[-1,-1]},
+ {id:'family',  label:'Invitation',       k:'family',   W:1086,H:1448},
+ {id:'wedding', label:'Wedding',          k:'wedding',  W:1031,H:1526, face:[1,1,1,1,1,1,1]},
+ {id:'venues',  label:'Venues',           k:'venues',   W:1086,H:1448}
+];
+/* pick the artwork set made for this screen's proportions */
+const SET=(()=>{ const vw=document.documentElement.clientWidth, vh=innerHeight, cw=Math.min(vw,vh*.5625); return cw/vh<=.51?'tall':'std'; })();
+SECTIONS.forEach(s=>{ const X=EXT[s.id]; s.W=X.W; s.H=X.H; s.T=X.sets[SET].T; s.map=X.sets[SET].map; });
+/* where a point of the original card lands on the resized card */
+function M(s,x,y){ const m=s.map, gx=clamp(x/64,0,m[0].length-1), gy=clamp(y/16,0,m.length-1), x0=Math.floor(gx), y0=Math.floor(gy), x1=Math.min(x0+1,m[0].length-1), y1=Math.min(y0+1,m.length-1), fx=gx-x0, fy=gy-y0;
+  const a=m[y0][x0]*(1-fx)+m[y0][x1]*fx, b=m[y1][x0]*(1-fx)+m[y1][x1]*fx; return a*(1-fy)+b*fy; }
+const TITLES=[
+ {s:'Save the date',             c:'one day · one forever'},
+ {s:'With love & blessings',     c:'the Srivastava family invites you'},
+ {s:'Let the celebrations begin',c:'monday · eighteenth january'},
+ {s:'Where we will gather',      c:'one evening · one venue'}
+];
+const stage=$('#stage'), nav=$('#nav');
+SECTIONS.forEach((s,i)=>{
+  const X=EXT[s.id];
+  const sc=document.createElement('div'); sc.className='scene'; sc.style.zIndex=i+1;
+  sc.innerHTML=`<div class="inner"><img class="ext" src="ext_${s.id}_${SET}.webp?v=1122b" alt=""><section class="sec" id="${s.id}" aria-label="${s.label}"><div class="panel"></div></section></div><div class="shade"></div>`;
+  sc.insertAdjacentHTML('beforeend','<div class="cap"><canvas></canvas></div>');
+  stage.appendChild(sc); s.scene=sc; s.inner=sc.querySelector('.inner'); s.ext=sc.querySelector('.ext'); s.el=sc.querySelector('.sec'); s.panel=s.el.firstChild; s.shade=sc.querySelector('.shade'); s.birds=[]; s.X=X;
+  const b=document.createElement('button'); b.setAttribute('aria-label',s.label); b.innerHTML=`<span>${s.label}</span>`;
+  b.onclick=()=>{S.init(); goTo(i);}; nav.appendChild(b); s.dot=b;
+  if(s.k && META[s.k].sprites && s.k!=='family'){
+    META[s.k].sprites.forEach((sp,j)=>{
+      const d=document.createElement('div'); d.className='spr';
+      Object.assign(d.style,{left:(sp.x/s.W*100)+'%',top:(M(s,sp.x+sp.w/2,sp.y)/s.T*100)+'%',width:(sp.w/s.W*100)+'%'});
+      d.style.setProperty('--hd',rnd(3.2,5.4).toFixed(2)+'s'); d.style.setProperty('--hdel',(-rnd(0,4)).toFixed(2)+'s');
+      d.innerHTML=`<img src="${sp.f}" alt="">`; s.panel.appendChild(d);
+      const bird={el:d,face:(s.face||[])[j]||1,sec:s,busy:false,x:sp.x/s.W,src:sp.f,w:sp.w/s.W};
+      s.birds.push(bird); d.addEventListener('pointerdown',e=>{e.stopPropagation(); S.init(); flyAway(bird);});
+    });
+  }
+});
+const add=(s,html)=>{s.panel.insertAdjacentHTML('beforeend',html); return s.panel.lastElementChild;};
+const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
+/* typeset readable lines over a scene: [y on std art, y on tall art, extra classes, inline style, html] */
+const PLQ='<svg viewBox="0 0 300 104" preserveAspectRatio="none" aria-hidden="true"><path d="M30 3H270A20 20 0 0 0 290 23V40Q297 52 290 64V81A20 20 0 0 0 270 101H30A20 20 0 0 0 10 81V64Q3 52 10 40V23A20 20 0 0 0 30 3Z" fill="#fff8ea" fill-opacity=".95" stroke="#b8862e" stroke-width="1.6"/><path d="M33 9H267A17 17 0 0 0 284 26V41Q290 52 284 63V78A17 17 0 0 0 267 95H33A17 17 0 0 0 16 78V63Q10 52 16 41V26A17 17 0 0 0 33 9Z" fill="none" stroke="#d9b25a" stroke-width=".9"/></svg>';
+function plaque(s,ys,yt,o){
+  const d=add(s,`<div class="plq" style="top:${pc(SET==='std'?ys:yt,s.T)};left:${o.left||'50%'};width:${o.w||'54%'};--ac:${o.ac};${o.fs?'--fs:'+o.fs:''}">${PLQ}<i class="fl l">✤</i><i class="fl r">✤</i><b>Attire</b><span>${o.t}</span><em>${o.c.map(c=>`<u style="background:${c}"></u>`).join('')}</em></div>`);
+  return d;
+}
+function TX(s,list,base=''){ list.forEach(([a,b,c,st,t])=>add(s,`<div class="tx ${c}" style="top:${pc(SET==='std'?a:b,s.T)};${base}${st}">${t}</div>`)); }
+const at=(s,x,y)=>s.xf?`left:${pc(s.xf.x(x),s.W)};top:${pc(s.xf.y(x,y),s.T)}`:`left:${pc(x,s.W)};top:${pc(M(s,x,y),s.T)}`;
+const box=(s,sp)=>s.xf?`left:${pc(s.xf.x(sp.x),s.W)};top:${pc(s.xf.y(sp.x+sp.w/2,sp.y),s.T)};width:${pc(sp.w*s.xf.F,s.W)}`:`left:${pc(sp.x,s.W)};top:${pc(M(s,sp.x+sp.w/2,sp.y),s.T)};width:${pc(sp.w,s.W)}`;
+/* an element from the artwork: sways from its root, glints now and then, rustles when touched */
+function plant(s,sp,origin,amp,pan=0){
+  const d=add(s,`<div class="el sway shine" style="${box(s,sp)};transform-origin:${origin};--amp:${amp}deg;--sd:${rnd(4.2,6.2).toFixed(1)}s;--sdl:-${rnd(0,4).toFixed(1)}s;--shd:${rnd(6,9).toFixed(1)}s;--shl:-${rnd(0,6).toFixed(1)}s"><img src="${sp.f}" alt=""></div>`);
+  d.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.rustle(pan);buzz(10);
+    d.firstChild.animate([{transform:'rotate(0)'},{transform:`rotate(${amp*3}deg)`},{transform:`rotate(${-amp*2}deg)`},{transform:`rotate(${amp}deg)`},{transform:'rotate(0)'}],{duration:1600,easing:'ease-out'});});
+  return d;
+}
+function elephant(s,sp,dist,dur){
+  const d=add(s,`<div class="el walk" style="${box(s,sp)};--dist:${dist}%;--wk:${dur}s"><img src="${sp.f}" alt="Elephant"></div>`);
+  d.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.trumpet();buzz([30,40,60]);
+    d.firstChild.animate([{transform:'none'},{transform:'rotate(-4deg) translateY(-3%)'},{transform:'rotate(-4deg) translateY(-3%)'},{transform:'none'}],{duration:1000,easing:'ease-out'});});
+  return d;
+}
+function perch(s,sp,i,pan){
+  const feet=i?0.42:0.58;
+  const d=add(s,`<div class="perch" style="${box(s,sp)};--px:${feet*100}%;--pd:${(5+i*1.3).toFixed(1)}s;--pdel:-${i*2.1}s"><img src="${sp.f}" alt=""></div>`);
+  d.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.parrot(pan);buzz(14);
+    d.firstChild.animate([{transform:'none'},{transform:'translateY(-30%) rotate(-8deg)'},{transform:'translateY(-36%) rotate(4deg)'},{transform:'translateY(-8%) rotate(2deg)'},{transform:'none'}],{duration:1100,easing:'ease-out'});});
+  return d;
+}
+function sunEl(s,sp){ return add(s,`<div class="sun" style="${box(s,sp)}"><img src="${sp.f}" alt=""></div>`); }
+const A=META.anim;
+
+/* 1 · couple */
+{ const s=SECTIONS[0];
+  const P=SET==='std'?{f:'us_photo_std.webp?v=2',top:690}:{f:'us_photo_tall.webp?v=2',top:885};
+  add(s,`<div class="uph" style="left:21.2%;width:57.5%;top:${pc(P.top,s.T)}"><img src="${P.f}" alt="Apoorva and Armaan"></div>`);
+  TX(s,[
+   [488,620,'','font-family:var(--script);font-size:8.8cqw;font-weight:500;color:#6e1a22','Apoorva <b style="color:#c9a24a;font-weight:500">&amp;</b> Armaan'],
+   [580,732,'uc','font-size:3.9cqw;font-weight:500;color:#6e1a22','Celebrating their'],
+   [614,770,'uc','font-size:3.9cqw;font-weight:500;color:#6e1a22','union on'],
+   [655,826,'orn','color:#8a2a2e','<i style="background:linear-gradient(90deg,transparent,#8a2a2e)"></i>❁<i style="background:linear-gradient(90deg,#8a2a2e,transparent)"></i>']
+  ],'');
+  s.cue={style:{}};
+  s.enter=first=>{ if(first){ S.chime(); } };
+}
+/* 2 · calendar */
+{ const s=SECTIONS[1], m=META.cal;
+  plant(s,A.cal.brL,'0 0',2.4,-.7); plant(s,A.cal.brR,'100% 0',2.4,.7);
+  const sun=sunEl(s,m.sun);
+  elephant(s,A.cal.ele,-55,20);
+  add(s,`<div class="script" style="${at(s,545,368)};font-size:10.4cqw;font-weight:500;color:#8a5a1e">January</div>`);
+  add(s,`<div class="caps" style="${at(s,545,446)};font-size:5cqw;color:#8a5a1e">2027</div>`);
+  const hs=add(s,`<div class="h15 heartspr" style="left:${pc(333,s.W)};top:${pc(SET==='std'?1178:1440,s.T)}"><img src="cal_heart15.webp" alt="18 January"><b>18</b></div>`);
+  const gongEl=add(s,`<div class="hot" style="${at(s,122,1121)};width:9%;aspect-ratio:1" aria-label="Strike the gong"></div>`);
+  const pop=[{opacity:0,transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.14) rotate(2deg)',offset:.6},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}];
+  function formHearts(){ S.chime(); buzz([15,60,15]);
+    hs.animate(pop,{duration:1100,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'});
+    setTimeout(()=>hs.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.06)'},{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.04)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:1400,iterations:Infinity,delay:400,easing:'ease-in-out'}),1100); }
+  hs.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.chime();buzz(20);hs.firstChild.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:500});});
+  sun.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.shimmer();sun.firstChild.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:1800,easing:'cubic-bezier(.3,0,.2,1)'});});
+  gongEl.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.gong();buzz([40,30,25]);});
+  s.enter=first=>{ if(first){ flyIn(s); setTimeout(formHearts,1400);} else S.chirp(.06,-.3); };
+}
+/* 3 · family */
+{ const s=SECTIONS[2], m=META.family;
+  m.sprites.forEach((sp,i)=>{
+    const d=add(s,`<div class="lamp" style="${box(s,sp)};--sd:${(3.4+i*.7).toFixed(1)}s;animation-delay:-${i*1.3}s"><img src="${sp.f}" alt=""></div>`);
+    d.addEventListener('pointerdown',e=>{e.stopPropagation();S.init();S.ghungroo(9,-.6);buzz(12);
+      d.firstChild.animate([{transform:'rotate(0)'},{transform:'rotate(9deg)'},{transform:'rotate(-7deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(0)'}],{duration:2600,easing:'ease-out'});});
+  });
+  plant(s,A.family.banana,'100% 92%',1.4,.7); plant(s,A.family.tube,'40% 100%',2.2,-.7);
+  const fy0=(a,b)=>`top:${pc(SET==='std'?a:b,s.T)}`;
+  add(s,`<div class="script" style="left:50%;${fy0(745,1027)};font-size:10.5cqw;font-weight:500;color:#7a1d24">Armaan</div>`);
+  add(s,`<div class="script" style="left:50%;${fy0(1090,1455)};font-size:10.5cqw;font-weight:500;color:#7a1d24;--wd:1.2s">Apoorva</div>`);
+  /* the card's own wording, re-set large enough to read on a phone (positions per artwork set) */
+  const fy=(a,b)=>`top:${pc(SET==='std'?a:b,s.T)}`;
+  [
+   [200,250,'dev','font-size:4.8cqw;color:#7a1d24','॥ श्री गणेशाय नमः ॥'],
+   [330,446,'',(SET==='std'?'font-size:4.6cqw;width:56%;white-space:normal':'font-size:4.6cqw;width:70%;white-space:normal'),'We cordially invite you to the'],
+   [470,638,'','font-family:var(--script);font-size:6.2cqw;color:#7a1d24','Wedding Celebrations'],
+   [540,734,'orn','','<i></i>✦<i></i>'],
+   [612,832,'','font-size:4.4cqw','of'],
+   [860,1177,'','font-size:4.2cqw','S/o Smt. Asha &amp; Sh. Arvind Srivastava'],
+   [965,1293,'','font-family:var(--script);font-size:10cqw;color:#c9a24a','&amp;'],
+   [1205,1587,'','font-size:4.2cqw','D/o Smt. Saroj &amp; Sh. Rajesh Jain'],
+   [1380,1762,'orn','','<i></i>✦<i></i>'],
+   [1444,1828,'','font-size:4.8cqw;font-weight:600;letter-spacing:.16em;padding-left:.16em;color:#7a1d24','18<sup>TH</sup> JANUARY 2027'],
+  ].forEach(([a,b,c,st,t])=>add(s,`<div class="tx ${c}" style="${fy(a,b)};${st}">${t}</div>`));
+  s.enter=first=>{ if(first){ S.templeBell(); setTimeout(()=>S.ghungroo(6,-.6),700);} };
+}
+/* 6 · wedding */
+{ const s=SECTIONS.find(x=>x.id==='wedding');
+  TX(s,[
+   [400,520,'ttl','font-size:15cqw','Wedding'],
+   [540,680,'uc','font-size:3.9cqw','A sundowner wedding'],
+   [594,738,'uc','font-size:3.9cqw','beneath the evening sky'],
+   [664,814,'','font-family:var(--script);font-size:5.6cqw','for all seven lifetimes'],
+   [728,886,'orn','color:#f3d79a','<i style="background:linear-gradient(90deg,transparent,#f3d79a)"></i>✦<i style="background:linear-gradient(90deg,#f3d79a,transparent)"></i>'],
+   [800,968,'','font-family:var(--script);font-size:7cqw;font-weight:500;color:#f3d79a','Monday · 18 Jan 2027'],
+   [892,1064,'row','','<span>Reception of Baraat</span><b></b><span>5:30 PM</span>'],
+   [956,1130,'row','','<span>Dinner</span><b></b><span>7:30 PM</span>'],
+   [1080,1270,'uc','font-size:6cqw;font-weight:700;letter-spacing:.12em;color:#f3d79a','Mantaram'],
+   [1136,1326,'uc','font-size:4.6cqw;font-weight:600;letter-spacing:.12em','by Royal Pepper'],
+   [1184,1374,'uc','font-size:4.2cqw','New Delhi']
+  ].map(r=>(r[2]+=' lt',r)),'');
+  plaque(s,1310,1520,{w:'60%',fs:'4.3cqw',ac:'#7a1d24',t:'Traditional Finery',c:['#151515','#8e9399','#14244f']});
+  s.enter=first=>{ if(first){ flyIn(s,260); setTimeout(()=>S.templeBell(),300); setTimeout(()=>S.shimmer(),900);} };
+}
+/* 7 · venues — only the Shaadi block, scaled up and centred on the card with the sign-off beneath */
+{ const s=SECTIONS.find(x=>x.id==='venues'), m=META.venues;
+  const L=SET==='std'?{F:.78,ct:610,top0:1030,G:1.28,Y:470}:{F:.92,ct:738,top0:1240,G:1.25,Y:650};
+  const ms=EXT.venues.sets.std.map, Mst=(x,y)=>{ const gx=clamp(x/64,0,ms[0].length-1), gy=clamp(y/16,0,ms.length-1), x0=Math.floor(gx), y0=Math.floor(gy), x1=Math.min(x0+1,ms[0].length-1), y1=Math.min(y0+1,ms.length-1), fx=gx-x0, fy=gy-y0;
+    return (ms[y0][x0]*(1-fx)+ms[y0][x1]*fx)*(1-fy)+(ms[y1][x0]*(1-fx)+ms[y1][x1]*fx)*fy; };
+  const F=L.F, G=L.G, FG=F*G;
+  const oy=y=>L.Y+(L.ct+(y-392)*F-L.top0)*G;                 // original-card y -> y on the re-composed artwork
+  /* where things from the original Shaadi artwork now sit */
+  s.xf={F:FG, x:x=>543+(x-543)*FG, y:(x,y)=>oy(Mst(x,y))};
+  plant(s,A.venues.l,'50% 100%',2.6,-.6); plant(s,A.venues.r,'50% 100%',2.6,.6);
+  const L2='https://maps.google.com/?q=Mantaram%20by%20Royal%20Pepper%20Delhi';
+  const a=add(s,`<a class="btn" href="${L2}" target="_blank" rel="noopener" aria-label="Directions to Mantaram" style="left:50%;top:${pc(oy(1565),s.T)};width:${pc(395*FG,s.W)};height:${pc(64*FG,s.T)}"></a>`);
+  a.addEventListener('pointerdown',()=>{S.init();S.bell(1568,.05,1.2);buzz(10);});
+  const Yb=oy(1565)+32*FG, tall=SET==='tall'?1.1:1;           // bottom edge of the directions button
+  TX(s,[
+   [Yb+78,Yb+78*tall,'orn','','<i></i>✦<i></i>'],
+   [Yb+128,Yb+128*tall,'','font-size:4.6cqw','With love,'],
+   [Yb+181,Yb+181*tall,'','font-family:var(--script);font-size:7cqw;font-weight:600;color:#7a1d24','Srivastava Family']
+  ],'');
+  [['+91-9810219430','+919810219430',252],['+91-9810119430','+919810119430',302]].forEach(([t,n,d])=>{
+    const c=add(s,`<a class="tel" href="tel:${n}" style="top:${pc(Yb+d*tall,s.T)}"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" fill="#7a1d24"/></svg>${t}</a>`);
+    c.addEventListener('pointerdown',()=>{S.init();buzz(10);});
+  });
+  s.enter=first=>{ if(first){ S.chime(); setTimeout(()=>S.shimmer(),600);} };
+}
+/* =================== BIRDS =================== */
+function flyIn(s,stagger=320){
+  const w=s.el.clientWidth,h=s.el.clientHeight;
+  s.birds.forEach((b,i)=>{
+    const dx=-b.face*w*rnd(.55,.85), dy=-h*rnd(.06,.2), r=b.face*-14, dur=rnd(2000,2800), delay=i*stagger+rnd(0,200);
+    b.busy=true; b.el.classList.add('flying');
+    b.el.animate([{transform:`translate(${dx}px,${dy}px) rotate(${r}deg) scale(.6)`,opacity:0},{opacity:1,offset:.2},
+      {transform:`translate(${dx*.25}px,${dy*.2-h*.03}px) rotate(${r*.4}deg) scale(.95)`,offset:.7},{transform:'none',opacity:1}],
+      {duration:dur,delay,easing:'cubic-bezier(.25,.6,.3,1)',fill:'forwards'});
+    setTimeout(()=>{S.chirp(.07,(b.x-.5)*1.6); S.wings((b.x-.5)*1.6);},delay+200);
+    setTimeout(()=>{b.el.classList.remove('flying');b.busy=false;},delay+dur);
+  });
+}
+function flyAway(b){
+  if(b.busy) return; b.busy=true; const s=b.sec,w=s.el.clientWidth,h=s.el.clientHeight;
+  s.k==='venues'?S.parrot((b.x-.5)*1.6):S.chirp(.1,(b.x-.5)*1.6); S.wings((b.x-.5)*1.6); buzz(18);
+  b.el.classList.add('flying');
+  const a=b.el.animate([{transform:'none',opacity:1},{transform:`translate(${b.face*w*.3}px,${-h*.06}px) rotate(${b.face*-10}deg)`,offset:.35},
+    {transform:`translate(${b.face*w*1.25}px,${-h*.22}px) rotate(${b.face*-18}deg) scale(.8)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'});
+  a.onfinish=()=>setTimeout(()=>{
+    const dx=-b.face*w*.9;
+    const c=b.el.animate([{transform:`translate(${dx}px,${-h*.12}px) rotate(${b.face*-12}deg) scale(.7)`,opacity:0},{opacity:1,offset:.2},{transform:'none',opacity:1}],{duration:2200,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
+    setTimeout(()=>S.chirp(.05,(b.x-.5)*1.6),1500);
+    c.onfinish=()=>{b.el.classList.remove('flying');b.busy=false;};
+  },900);
+}
+/* a flock crossing any part of the card (panels and bridges alike) */
+function flock(host,src,dir,n=3,vol=.045){
+  const w=host.clientWidth, h=host.clientHeight; const y0=rnd(.12,.5)*h;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div'); d.className='spr flying'; d.style.cssText=`opacity:1;pointer-events:none;left:${dir>0?-14:100}%;top:0;width:${(src.w*100*rnd(.55,.8)).toFixed(2)}%;z-index:9`;
+    d.innerHTML=`<img src="${src.src}" alt="">`; (host.classList.contains('sec')?host.firstChild:host).appendChild(d);
+    const yy=y0+i*h*.05+rnd(-8,8), dist=dir*w*1.3;
+    d.animate([{transform:`translate(0,${yy}px)`,opacity:0},{opacity:.95,offset:.1},{transform:`translate(${dist*.5}px,${yy-h*.08}px)`,offset:.5},{transform:`translate(${dist}px,${yy-h*.03}px)`,opacity:.9}],
+      {duration:rnd(5200,7000),delay:i*rnd(250,500),easing:'linear',fill:'both'}).onfinish=()=>d.remove();
+  }
+  S.chirp(vol,dir*-.7); setTimeout(()=>S.wings(0),300);
+}
+
+function floatNote(s,fx,fy){
+  const n=add(s,`<div class="note" style="left:${(fx*100+rnd(-3,3))}%;top:${fy*100}%">${pick(['♪','♫','♩','♬'])}</div>`);
+  n.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{opacity:1,offset:.2},{transform:`translate(${rnd(-40,40)}px,${-rnd(90,160)}px) rotate(${rnd(-25,25)}deg) scale(1.1)`,opacity:0}],{duration:rnd(1600,2400),easing:'ease-out'}).onfinish=()=>n.remove();
+}
+
+
+
+
+/* a bird from the artwork lifts off, circles, and settles back on its spot */
+function takeOff(b){
+  if(b.busy) return; b.busy=true; const s=b.sec,w=s.el.clientWidth,h=s.el.clientHeight, f=b.face;
+  b.el.classList.add('flying'); S.chirp(.05,(b.x-.5)*1.4); S.wings((b.x-.5)*1.4);
+  const r=w*rnd(.08,.14);
+  const a=b.el.animate([{transform:'none'},{transform:`translate(${f*r}px,${-h*.05}px) rotate(${-f*8}deg)`,offset:.3},
+    {transform:`translate(${f*r*1.6}px,${-h*.02}px) rotate(${f*6}deg)`,offset:.55},{transform:`translate(${f*r*.6}px,${h*.012}px) rotate(${f*4}deg)`,offset:.8},{transform:'none'}],
+    {duration:rnd(2600,3400),easing:'ease-in-out'});
+  a.onfinish=()=>{b.el.classList.remove('flying');b.busy=false;};
+}
+
+/* =================== LAYOUT: fit every phone =================== */
+let HOLD=0, TRANS=0, SEG=0, CW=0, CH=0;
+const N=SECTIONS.length;
+function layout(){
+  const vw=document.documentElement.clientWidth, vh=innerHeight;
+  CW=Math.min(vw, Math.round(vh*.5625)); CH=vh;                // tall cards always fit; wider screens get a centred column
+  document.documentElement.style.setProperty('--colW',CW+'px'); document.documentElement.style.setProperty('--stageH',CH+'px');
+  SECTIONS.forEach(s=>{
+    const sc=Math.max(CW/s.W, CH/s.T), w=s.W*sc, h=s.T*sc, l=(CW-w)/2, tp=(CH-h)/2;
+    for(const el of [s.ext,s.el]) Object.assign(el.style,{left:l+'px',top:tp+'px',width:w+'px',height:h+'px'});
+    s.geo={sc,l,tp}; capPaint(s);
+  });
+  if((Math.min(document.documentElement.clientWidth,innerHeight*.5625)/innerHeight<=.51?'tall':'std')!==SET && started===false) location.reload();
+  HOLD=vh*.5; TRANS=vh*.85; SEG=HOLD+TRANS;
+  const sp=$('#spacer'); sp.style.height=((N-1)*SEG+HOLD+vh)+'px';
+  sp.innerHTML=SECTIONS.map((_,i)=>`<i class="snap" style="top:${yFor(i)}px"></i>`).join(''); render();
+}
+const yFor=i=>i*SEG+HOLD*.35;
+/* the arch-shaped leading edge of each scene is painted from that scene's own artwork (mirrored), so the join is invisible */
+function capPaint(s){
+  const img=s.ext, cv=s.scene.querySelector('.cap canvas');
+  if(!img.complete||!img.naturalWidth){ img.addEventListener('load',()=>capPaint(s),{once:true}); return; }
+  const {sc,l,tp}=s.geo, dpr=Math.min(devicePixelRatio||1,2), w=CW, ch=Math.round(CW*.3);
+  cv.width=Math.round(w*dpr); cv.height=Math.round(ch*dpr);
+  const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,ch);
+  const k=img.naturalWidth/s.W;                                   // artwork px per layout unit
+  const arch=()=>{ x.beginPath(); x.moveTo(0,ch); x.lineTo(0,ch*22/30); x.bezierCurveTo(0,ch/3,w*.24,ch*.1,w/2,0); x.bezierCurveTo(w*.76,ch*.1,w,ch/3,w,ch*22/30); x.lineTo(w,ch); x.closePath(); };
+  x.save(); arch(); x.clip();
+  const sx=Math.max(0,-l)/sc*k, sy=Math.max(0,-tp)/sc*k, sw=w/sc*k, sh=ch/sc*k;
+  x.translate(0,ch); x.scale(1,-1); x.drawImage(img,sx,sy,sw,sh,Math.min(0,l)<0?0:l,0,w,ch); x.restore();
+  x.beginPath(); x.moveTo(0,ch*22/30); x.bezierCurveTo(0,ch/3,w*.24,ch*.1,w/2,0); x.bezierCurveTo(w*.76,ch*.1,w,ch/3,w,ch*22/30);
+  x.strokeStyle='#d4af5f'; x.lineWidth=1.6; x.stroke();
+}
+/* page turns are driven frame-by-frame (not the browser's quick smooth-scroll), so each card glides in */
+let glide=0, glideDone=null;
+function smoothTo(y1,dur=1700,done){
+  cancelAnimationFrame(glide); const html=document.documentElement; html.style.scrollSnapType='none';
+  const y0=scrollY, t0=performance.now();
+  const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    scrollTo(0,y0+(y1-y0)*e); if(k<1) glide=requestAnimationFrame(step); else { glide=0; html.style.scrollSnapType=''; const d=glideDone; glideDone=null; d&&d(); } };
+  glideDone=done||null; glide=requestAnimationFrame(step);
+}
+function stopGlide(){ if(glide){ cancelAnimationFrame(glide); glide=0; document.documentElement.style.scrollSnapType=''; const d=glideDone; glideDone=null; d&&d(); } }
+addEventListener('touchstart',stopGlide,{passive:true}); addEventListener('wheel',stopGlide,{passive:true});
+function goTo(i,done){
+  const cur=Math.round((scrollY-HOLD*.35)/SEG), y1=yFor(i);
+  if(i===cur+1){ scrollTo(0,cur*SEG+HOLD); smoothTo(y1,1800,done); }      // skip the still part, glide through the turn
+  else smoothTo(y1,Math.min(2600,900+Math.abs(i-cur)*500),done);
+}
+function activate(s){
+  current=s; SECTIONS.forEach(x=>{x.dot.classList.toggle('on',x===s); x.scene.classList.toggle('cur',x===s);});
+  const first=!s.el.classList.contains('in'); s.el.classList.add('in'); s.enter && s.enter(first);
+  if(s!==SECTIONS[0]) SECTIONS[0].cue.style.opacity=0;
+}
+/* =================== THE EDIT: hold → title card → arch reveal =================== */
+const ARCH=`url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" preserveAspectRatio="none"><path d="M0 130V62C0 34 22 14 50 0 78 14 100 34 100 62V130Z"/></svg>')}")`;
+let cues={};
+function render(){
+  const y=scrollY, W=CW, H=CH;
+  const i=Math.min(N-1,Math.max(0,Math.floor(y/SEG))), local=y-i*SEG;
+  const t=i<N-1?clamp((local-HOLD)/TRANS):0, e=ease(t);
+  inTransition=t>0&&t<1;
+  SECTIONS.forEach((s,j)=>{ s.scene.classList.toggle('on',(j===i)||(j===i+1&&t>0)); if(j!==i&&j!==i+1){ s.scene.style.transform='none'; s.shade.style.opacity=0; } });
+  const Aa=SECTIONS[i], B=SECTIONS[i+1];
+  Aa.scene.style.transform=reduce?'none':`translate3d(0,${(-4*e).toFixed(2)}%,0) scale(${(1-.06*e).toFixed(4)})`;
+  Aa.shade.style.opacity=(.5*smooth(0,.9,t)).toFixed(3);
+  if(B){
+    const capH=W*.3;
+    B.scene.style.transform=`translate3d(0,${((1-e)*(H+capH)).toFixed(1)}px,0)`;
+    B.shade.style.opacity=0;
+  }
+  if(!started) return;
+  if(t>.05 && !cues[i+'a']){ cues[i+'a']=1; S.breeze(); S.chirp(.05,-.6); S.wings(-.3); }
+  if(t>.3 && !cues[i+'b']){ cues[i+'b']=1; S.bell(1318.5,.04,1.8,0); }
+  if(t<.02){ cues[i+'a']=cues[i+'b']=0; }
+  const cur=(t>.55&&B)?B:Aa; if(current!==cur) activate(cur);
+}
+let raf=0, idle=0;
+addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;render();});
+},{passive:true});
+let rz=0; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(layout,80); });
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+addEventListener('keydown',e=>{ if(!started) return; const i=SECTIONS.indexOf(current);
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goTo(Math.min(N-1,i+1));}
+  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goTo(Math.max(0,i-1));} });
+/* life between moments: birds lift off and settle back; nothing new is added */
+setInterval(()=>{ if(!current||document.hidden||reduce||!started||inTransition) return;
+  if(current.birds.length && Math.random()<.75){ takeOff(pick(current.birds)); }
+  else if(current.id==='us'||current.id==='family') S.ghungroo(3,rnd(-.5,.5));
+  else if(current.id==='forever' && Math.random()<.3) S.peacock();
+},4800);
+
+/* =================== ENVELOPE → FIRST SCENE =================== */
+const song=$('#song'); song.volume=.55;
+{ const E=META.env, A2=META.anim.env, place=(el,sp)=>Object.assign(el.style,{left:pc(sp.x,1087),top:pc(sp.y,1446),width:pc(sp.w,1087)});
+  place($('#envsun'),E.sun); place($('#palmL'),A2.palmL); place($('#palmR'),A2.palmR); place($('#eleE'),A2.ele);
+  $('#palmL').style.transformOrigin='45% 100%'; $('#palmR').style.transformOrigin='45% 100%'; }
+function openEnvelope(){
+  if(started) return; started=true; S.init(); buzz([25,40,25]);
+  song.play().then(()=>$('#music').classList.add('on')).catch(()=>{});
+  $('#hint').style.opacity=0; $('#seal').style.display='none'; $('#open').style.pointerEvents='none';
+  S.whoosh();
+  const flap=$('#flap'), card=$('#envcard'), env=$('#env'), dim=$('#dim'), q=reduce?.01:1;
+  /* 1 · the flap lifts open */
+  flap.animate([{transform:'rotateX(0)'},{transform:'rotateX(180deg)'}],{duration:900*q,easing:'cubic-bezier(.5,0,.25,1)',fill:'forwards'});
+  setTimeout(()=>{ flap.style.zIndex=1; S.chime(); },480*q);
+  /* 2 · the card peeks out of the envelope */
+  setTimeout(()=>card.animate([{transform:'translateY(0)'},{transform:'translateY(-30%)'}],{duration:800*q,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'}),850*q);
+  /* 3 · the screen dims… */
+  setTimeout(()=>dim.animate([{opacity:0},{opacity:1}],{duration:550*q,easing:'ease-in',fill:'forwards'}),1450*q);
+  /* 4 · …and brightens on the invitation itself */
+  setTimeout(()=>{
+    $('#intro').style.transition='none'; $('#intro').classList.add('gone');
+    document.body.classList.remove('locked'); scrollTo(0,yFor(0)); render(); activate(SECTIONS[0]);
+    $('#music').classList.add('show'); $('#nav').classList.add('show');
+    const a=dim.animate([{opacity:1},{opacity:0}],{duration:800*q,easing:'ease-out',fill:'forwards'}); a.onfinish=()=>{ dim.remove(); AUTO.start(); };
+  },2050*q);
+}
+$('#open').addEventListener('pointerup',openEnvelope);
+$('#open').addEventListener('click',openEnvelope);
+document.addEventListener('keydown',e=>{ if(!started && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openEnvelope(); } });
+history.scrollRestoration='manual'; scrollTo(0,0);
+layout();
+$('#music').addEventListener('click',()=>{
+  S.init(); const on=!$('#music').classList.contains('on');
+  if(on){ song.play().catch(()=>{}); S.setMuted(false);} else { song.pause(); S.setMuted(true);} $('#music').classList.toggle('on',on);
+});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) song.pause(); else if($('#music').classList.contains('on')&&started) song.play().catch(()=>{}); });
+
+/* =================== AUTO-PLAY: each card holds, then the next one rises in =================== */
+const AUTO=(()=>{
+  const DUR={us:3.5,date:6,family:8,wedding:8,venues:0};   // seconds per card (0 = last card, stop)
+  const prog=$('#prog'), pill=$('#ppill'), rp=$('#replay');
+  prog.innerHTML=SECTIONS.map(()=>'<i><b></b></i>').join('');
+  const bars=[...prog.querySelectorAll('b')];
+  let on=false, paused=false, el=0, last=0, idx=-1, moving=false, pillT=0;
+  const flash=t=>{ pill.textContent=t; pill.classList.add('on'); clearTimeout(pillT); pillT=setTimeout(()=>pill.classList.remove('on'),1100); };
+  function paint(i,f){ bars.forEach((b,k)=>b.style.width=(k<i?100:k===i?f*100:0)+'%'); }
+  function frame(t){
+    if(!on) return; requestAnimationFrame(frame);
+    const dt=Math.min(.1,(t-(last||t))/1000); last=t;
+    const i=SECTIONS.indexOf(current); if(i<0) return;
+    if(i!==idx){ idx=i; el=0; rp.classList.toggle('show',DUR[current.id]===0); }
+    const d=DUR[current.id];
+    if(d===0){ paint(i,1); return; }
+    if(!paused && !inTransition && !moving && !document.hidden) el+=dt;
+    paint(i,Math.min(1,el/d));
+    if(el>=d && !moving){ moving=true; goTo(i+1,()=>moving=false); }
+  }
+  function start(){ if(on) return; on=true; prog.classList.add('show'); last=0; requestAnimationFrame(frame); }
+  function pause(show=true){ if(!paused){ paused=true; if(show) flash('❚❚  Paused'); } }
+  function resume(){ if(paused){ paused=false; flash('▶  Playing'); } }
+  function toggle(){ paused?resume():pause(); }
+  /* a plain tap on the card toggles; touching anything interactive (directions, birds, dholak, music, dots) just pauses */
+  const INTERACTIVE='a,button,.spr,.el,.hot,.lamp,.sun,.perch,.peahead,.heartspr';
+  let sx=0, sy=0, moved=false, tStart=0;
+  addEventListener('pointerdown',e=>{ if(!on) return; sx=e.clientX; sy=e.clientY; moved=false; tStart=Date.now();
+    if(e.target.closest(INTERACTIVE) && !e.target.closest('#replay')) pause(false); },true);
+  addEventListener('pointermove',e=>{ if(on && (Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)) moved=true; },true);
+  addEventListener('pointerup',e=>{ if(!on||moved||Date.now()-tStart>600) return; if(e.target.closest(INTERACTIVE)) return; toggle(); },true);
+  /* the guest scrolling or swiping on their own takes over from the timer */
+  addEventListener('touchmove',()=>{ if(on && !moving) pause(); },{passive:true});
+  addEventListener('wheel',()=>{ if(on && !moving) pause(); },{passive:true});
+  addEventListener('keydown',e=>{ if(on && ['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key)) pause(false); });
+  rp.addEventListener('click',e=>{ e.stopPropagation(); rp.classList.remove('show'); paused=false; idx=-1; el=0; moving=true; goTo(0,()=>moving=false); });
+  return {start,pause,resume};
+})();
+</script>
+</body>
+</html>
