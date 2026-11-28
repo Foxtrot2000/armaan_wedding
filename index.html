@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3a050c">
-<title>Apoorva &amp; Armaan · 18 January 2027</title>
-<meta name="description" content="With the blessings of our families — Apoorva &amp; Armaan · 18 January 2027 · New Delhi">
+<title>Armaan &amp; Apoorva · 18 January 2027</title>
+<meta name="description" content="With the blessings of our families — Armaan &amp; Apoorva · 18 January 2027 · New Delhi">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Apoorva &amp; Armaan">
-<meta property="og:title" content="Apoorva &amp; Armaan · Wedding Invitation">
+<meta property="og:site_name" content="Armaan &amp; Apoorva">
+<meta property="og:title" content="Armaan &amp; Apoorva · Wedding Invitation">
 <meta property="og:description" content="With the blessings of our families · 18 January 2027 · New Delhi. Tap to open your invitation.">
 <meta property="og:url" content="https://foxtrot2000.github.io/armaan_wedding/">
 <meta property="og:image" content="https://foxtrot2000.github.io/armaan_wedding/og_cover.jpg">
@@ -16,7 +16,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Apoorva and Armaan walking hand in hand">
+<meta property="og:image:alt" content="Armaan and Apoorva walking hand in hand">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://foxtrot2000.github.io/armaan_wedding/og_cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,7 +220,7 @@ a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
 </head>
 <body class="locked">
 <div id="spacer"></div>
-<div id="stage" aria-label="Wedding invitation of Apoorva and Armaan"></div>
+<div id="stage" aria-label="Wedding invitation of Armaan and Apoorva"></div>
 
 <div id="dim" aria-hidden="true"></div>
 <section id="intro" aria-label="Envelope">
@@ -232,7 +232,7 @@ a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
     <div class="el sway" id="palmR" style="--amp:2.2deg;--sd:5.3s;--sdl:-1.4s"><img src="a_env_palmR.webp" alt=""></div>
     <div class="el walk" id="eleE" style="--dist:9%;--wk:18s"><img src="a_env_ele.webp" alt=""></div>
     <div class="sun" id="envsun"><img src="env_sun.webp" alt=""></div>
-    <div class="flapwrap" id="flap"><img src="env_flap.webp" alt=""><div class="fname">Apoorva <b>&amp;</b> Armaan</div><div class="back"></div></div>
+    <div class="flapwrap" id="flap"><img src="env_flap.webp" alt=""><div class="fname">Armaan <b>&amp;</b> Apoorva</div><div class="back"></div></div>
     <div class="seal" id="seal"></div>
     <div class="hint" id="hint">Tap the seal</div>
     <button class="tapzone" id="open" aria-label="Open the invitation"></button>
@@ -356,7 +356,7 @@ const buzz = p=>{ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
 
 /* =================== SCENES =================== */
 const SECTIONS = [
- {id:'us',      label:'Apoorva & Armaan', k:null,       W:941, H:1672},
+ {id:'us',      label:'Armaan & Apoorva', k:null,       W:941, H:1672},
  {id:'date',    label:'Save the date',    k:'cal',      W:1086,H:1448, face:[-1,-1]},
  {id:'family',  label:'Invitation',       k:'family',   W:1086,H:1448},
  {id:'wedding', label:'Wedding',          k:'wedding',  W:1031,H:1526, face:[1,1,1,1,1,1,1]},
@@ -431,9 +431,9 @@ const A=META.anim;
 /* 1 · couple */
 { const s=SECTIONS[0];
   const P=SET==='std'?{f:'us_photo_std.webp?v=2',top:690}:{f:'us_photo_tall.webp?v=2',top:885};
-  add(s,`<div class="uph" style="left:21.2%;width:57.5%;top:${pc(P.top,s.T)}"><img src="${P.f}" alt="Apoorva and Armaan"></div>`);
+  add(s,`<div class="uph" style="left:21.2%;width:57.5%;top:${pc(P.top,s.T)}"><img src="${P.f}" alt="Armaan and Apoorva"></div>`);
   TX(s,[
-   [488,620,'','font-family:var(--script);font-size:8.8cqw;font-weight:500;color:#6e1a22','Apoorva <b style="color:#c9a24a;font-weight:500">&amp;</b> Armaan'],
+   [488,620,'','font-family:var(--script);font-size:8.8cqw;font-weight:500;color:#6e1a22','Armaan <b style="color:#c9a24a;font-weight:500">&amp;</b> Apoorva'],
    [580,732,'uc','font-size:3.9cqw;font-weight:500;color:#6e1a22','Celebrating their'],
    [614,770,'uc','font-size:3.9cqw;font-weight:500;color:#6e1a22','union on'],
    [655,826,'orn','color:#8a2a2e','<i style="background:linear-gradient(90deg,transparent,#8a2a2e)"></i>❁<i style="background:linear-gradient(90deg,#8a2a2e,transparent)"></i>']
@@ -517,6 +517,7 @@ const A=META.anim;
   const L2='https://maps.google.com/?q=Mantaram%20by%20Royal%20Pepper%20Delhi';
   const a=add(s,`<a class="btn" href="${L2}" target="_blank" rel="noopener" aria-label="Directions to Mantaram" style="left:50%;top:${pc(oy(1565),s.T)};width:${pc(395*FG,s.W)};height:${pc(64*FG,s.T)}"></a>`);
   a.addEventListener('pointerdown',()=>{S.init();S.bell(1568,.05,1.2);buzz(10);});
+  TX(s,[[oy(1492),oy(1492),'uc',`font-size:${(2.2*FG).toFixed(2)}cqw;font-weight:500;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
   const Yb=oy(1565)+32*FG, tall=SET==='tall'?1.1:1;           // bottom edge of the directions button
   TX(s,[
    [Yb+78,Yb+78*tall,'orn','','<i></i>✦<i></i>'],
