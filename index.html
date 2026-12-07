@@ -227,7 +227,7 @@ a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
 <section id="intro" aria-label="Envelope">
   <div class="env" id="env">
     <div class="inside"></div>
-    <div class="card" id="envcard"><img src="couple.webp" alt=""><div class="ct" style="top:20.93%;font-size:3.7cqw">With the Blessings</div><div class="ct" style="top:23.33%;font-size:3.7cqw">of our Families</div><div class="ct" style="top:36.48%;font-size:3.7cqw">To celebrate their</div><div class="ct" style="top:38.88%;font-size:3.7cqw">union on</div></div>
+    <div class="card" id="envcard"><img src="couple.webp" alt=""><div class="ct" style="top:20.93%;font-size:3.7cqw">With the Blessings</div><div class="ct" style="top:23.33%;font-size:3.7cqw">of our Families</div><div class="ct" style="top:36.48%;font-size:3.7cqw">Celebrate their</div><div class="ct" style="top:38.88%;font-size:3.7cqw">union on</div></div>
     <img class="front" src="env_base.webp" alt="">
     <div class="el sway" id="palmL" style="--amp:2.4deg;--sd:4.6s"><img src="a_env_palmL.webp" alt=""></div>
     <div class="el sway" id="palmR" style="--amp:2.2deg;--sd:5.3s;--sdl:-1.4s"><img src="a_env_palmR.webp" alt=""></div>
@@ -437,7 +437,7 @@ const A=META.anim;
    [488,620,'','font-family:var(--script);font-size:8.8cqw;font-weight:500;color:#6e1a22','Armaan <b style="color:#c9a24a;font-weight:500">&amp;</b> Apoorva'],
    [351,404,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','With the Blessings'],
    [391,457,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','of our Families'],
-   [578,730,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','To celebrate their'],
+   [578,730,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','Celebrate their'],
    [619,776,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','union on'],
    [655,826,'orn','color:#8a2a2e','<i style="background:linear-gradient(90deg,transparent,#8a2a2e)"></i>❁<i style="background:linear-gradient(90deg,#8a2a2e,transparent)"></i>']
   ],'');
@@ -480,7 +480,7 @@ const A=META.anim;
    [345,467,'',(SET==='std'?'font-size:4.6cqw;width:80%;white-space:normal;line-height:1.4':'font-size:4.6cqw;width:84%;white-space:normal;line-height:1.4'),'Asha and Arvind Srivastava<br>cordially invite you to the'],
    [500,680,'','font-family:var(--script);font-size:6.2cqw;color:#7a1d24','Wedding Celebrations'],
    [572,778,'orn','','<i></i>✦<i></i>'],
-   [648,876,'','font-size:4.4cqw','of their son'],
+   [648,876,'','font-size:4.4cqw','of our son'],
    [932,1256,'','font-family:var(--script);font-size:10cqw;color:#c9a24a','&amp;'],
    [1145,1519,'','font-size:4.2cqw','D/o Smt. Saroj &amp; Sh. Rajesh Jain'],
    [1380,1762,'orn','','<i></i>✦<i></i>'],
@@ -497,13 +497,13 @@ const A=META.anim;
    [594,738,'','font-size:5cqw;letter-spacing:.05em','Beneath the Evening Sky'],
    [680,832,'orn','color:#f3d79a','<i style="background:linear-gradient(90deg,transparent,#f3d79a)"></i>✦<i style="background:linear-gradient(90deg,#f3d79a,transparent)"></i>'],
    [752,913,'','font-family:var(--script);font-size:6.4cqw;font-weight:500;color:#f3d79a','Monday · 18<sup>th</sup> January 2027'],
-   [850,1020,'row','','<span>Reception of Baraat</span><b></b><span>5:30 pm</span>'],
-   [915,1088,'row','','<span>Dinner</span><b></b><span>7:30 pm</span>'],
+   [850,1020,'row','','<span>Reception of Baraat</span><b></b><span>5:30 p.m.</span>'],
+   [915,1088,'row','','<span>Dinner</span><b></b><span>7:30 p.m.</span>'],
    [1080,1270,'uc','font-size:6cqw;font-weight:700;letter-spacing:.12em;color:#f3d79a','Mantaram'],
    [1136,1326,'uc','font-size:4.6cqw;font-weight:600;letter-spacing:.12em','by Royal Pepper'],
    [1184,1374,'uc','font-size:4.2cqw','New Delhi']
   ].map(r=>(r[2]+=' lt',r)),'');
-  plaque(s,1310,1520,{w:'60%',fs:'4.3cqw',ac:'#7a1d24',t:'Traditional Finery',c:[]});
+  plaque(s,1310,1520,{w:'60%',fs:'3.9cqw',ac:'#7a1d24',t:'Traditional Finery /<br>Western Elegance',c:[]});
   s.enter=first=>{ if(first){ flyIn(s,260); setTimeout(()=>S.templeBell(),300); setTimeout(()=>S.shimmer(),900);} };
 }
 /* 7 · venues — only the Shaadi block, scaled up and centred on the card with the sign-off beneath */
@@ -519,11 +519,12 @@ const A=META.anim;
   const L2='https://maps.google.com/?q=Mantaram%20by%20Royal%20Pepper%20Delhi';
   const a=add(s,`<a class="btn" href="${L2}" target="_blank" rel="noopener" aria-label="Directions to Mantaram" style="left:50%;top:${pc(oy(1565),s.T)};width:${pc(395*FG,s.W)};height:${pc(64*FG,s.T)}"></a>`);
   a.addEventListener('pointerdown',()=>{S.init();S.bell(1568,.05,1.2);buzz(10);});
-  TX(s,[[oy(1492),oy(1492),'uc',`font-size:${(2.6*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
+  TX(s,[[oy(1492),oy(1492),'uc',`${bd}font-size:${(2.6*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
   /* the Wedding block's title and date, re-set in the same bold style */
+  const bd='-webkit-text-stroke:.035em currentColor;';
   const th='<sup style="text-transform:none">th</sup>';
   TX(s,[
-   [oy(1288),oy(1288),'uc',`font-size:${(4.7*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.22em;padding-left:.22em;color:#7a1d24`,'· Wedding ·'],
+   [oy(1288),oy(1288),'uc',`${bd}font-size:${(4.7*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.22em;padding-left:.22em;color:#7a1d24`,'· Wedding ·'],
    [oy(1343),oy(1343),'uc',`font-size:${(2.75*FG).toFixed(2)}cqw;font-weight:500;letter-spacing:.16em;color:#6b6a2a`,`<i class="ln"></i>Mon, 18${th} Jan<i class="ln"></i>`]
   ],'');
   const Yb=oy(1565)+32*FG, tall=SET==='tall'?1.1:1;           // bottom edge of the directions button
