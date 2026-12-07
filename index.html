@@ -175,7 +175,8 @@ a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
 .env>*{position:absolute}
 .env .inside{inset:0;background:#5a0912}
 .env .card{left:8%;top:3.5%;width:84%;z-index:2;clip-path:inset(-400% -10% 14% -10%)}
-.env .card img{width:100%}
+.env .card img{display:block;width:100%}
+.env .ct{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--serif);font-weight:500;color:#6e1a22;letter-spacing:.1em;padding-left:.1em;pointer-events:none}
 .env .front{inset:0;width:100%;height:100%;z-index:3}
 .env .el,.env .sun{z-index:3;pointer-events:none}
 .env .flapwrap{left:0;top:0;width:100%;height:76.49%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
@@ -226,7 +227,7 @@ a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
 <section id="intro" aria-label="Envelope">
   <div class="env" id="env">
     <div class="inside"></div>
-    <div class="card" id="envcard"><img src="couple.webp" alt=""></div>
+    <div class="card" id="envcard"><img src="couple.webp" alt=""><div class="ct" style="top:20.93%;font-size:3.7cqw">With the Blessings</div><div class="ct" style="top:23.33%;font-size:3.7cqw">of our Families</div><div class="ct" style="top:36.48%;font-size:3.7cqw">To celebrate their</div><div class="ct" style="top:38.88%;font-size:3.7cqw">union on</div></div>
     <img class="front" src="env_base.webp" alt="">
     <div class="el sway" id="palmL" style="--amp:2.4deg;--sd:4.6s"><img src="a_env_palmL.webp" alt=""></div>
     <div class="el sway" id="palmR" style="--amp:2.2deg;--sd:5.3s;--sdl:-1.4s"><img src="a_env_palmR.webp" alt=""></div>
@@ -249,7 +250,7 @@ a.btn:hover,a.btn:focus-visible{background:rgba(123,27,32,.08);outline:none}
 <div id="prog" aria-hidden="true"></div>
 <div id="ppill" aria-live="polite"></div>
 <button id="replay" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px;margin-right:6px"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg>Replay</button>
-<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="song" src="song.mp3" preload="auto"></audio>
 
 <script>
 const META = {"wedding":{"w":1031,"h":1526,"sprites":[{"f":"wedding_s0.webp","x":811,"y":161,"w":66,"h":28},{"f":"wedding_s1.webp","x":861,"y":181,"w":56,"h":55},{"f":"wedding_s2.webp","x":51,"y":353,"w":55,"h":63},{"f":"wedding_s3.webp","x":111,"y":422,"w":56,"h":55},{"f":"wedding_s4.webp","x":951,"y":564,"w":54,"h":58},{"f":"wedding_s5.webp","x":860,"y":713,"w":54,"h":50},{"f":"wedding_s6.webp","x":106,"y":845,"w":69,"h":27}]},"venues":{"w":1086,"h":1448},"cal":{"w":1086,"h":1448,"sprites":[{"f":"cal_s0.webp","x":490,"y":89,"w":121,"h":157},{"f":"cal_s1.webp","x":840,"y":139,"w":113,"h":142}],"hearts":{"x":154,"y":798,"w":252,"h":81},"sun":{"f":"cal_sun.webp","x":91,"y":126,"w":172,"h":182}},"family":{"w":1086,"h":1448,"sprites":[{"f":"family_l0.webp","x":50,"y":0,"w":104,"h":409},{"f":"family_l1.webp","x":145,"y":0,"w":93,"h":301}]},"countdown":{"w":1086,"h":1448,"digits":[{"cx":301,"cy":645,"h":66},{"cx":462,"cy":645,"h":66},{"cx":624,"cy":645,"h":66},{"cx":786,"cy":645,"h":66}],"perch":[{"f":"cd_b0.webp","x":259,"y":321,"w":68,"h":52},{"f":"cd_b1.webp","x":760,"y":321,"w":68,"h":52}],"peacock":{"f":"cd_peacock_head.webp","x":862,"y":1138,"w":31,"h":62}},"env":{"w":1087,"h":1446,"sun":{"f":"env_sun.webp","x":871,"y":875,"w":138,"h":130},"flapH":1106},"edges":{"couple":{"top":"#522829","bot":"#807454"},"cal":{"top":"#fbead8","bot":"#123146"},"family":{"top":"#f3e6d8","bot":"#efe2d2"},"haldi":{"top":"#7d3f01","bot":"#803b01"},"mehendi":{"top":"#636235","bot":"#c18a55"},"wedding":{"top":"#70061c","bot":"#6a0a1d"},"venues":{"top":"#f6e8dd","bot":"#f5e7db"},"countdown":{"top":"#faeada","bot":"#7e8788"}},"anim":{"env":{"palmL":{"f":"a_env_palmL.webp","x":15,"y":963,"w":247,"h":197},"palmR":{"f":"a_env_palmR.webp","x":885,"y":1020,"w":197,"h":160},"ele":{"f":"a_env_ele.webp","x":118,"y":1129,"w":270,"h":173}},"cal":{"ele":{"f":"a_cal_ele.webp","x":892,"y":1056,"w":138,"h":114},"brL":{"f":"a_cal_brL.webp","x":0,"y":0,"w":130,"h":115},"brR":{"f":"a_cal_brR.webp","x":950,"y":0,"w":136,"h":115}},"venues":{"l":{"f":"a_ven_l.webp","x":200,"y":1022,"w":112,"h":203},"r":{"f":"a_ven_r.webp","x":770,"y":1022,"w":112,"h":204}},"countdown":{"top":{"f":"a_cd_top.webp","x":495,"y":193,"w":97,"h":87},"mid":{"f":"a_cd_mid.webp","x":515,"y":930,"w":60,"h":58}},"family":{"banana":{"f":"a_fam_banana.webp","x":780,"y":0,"w":306,"h":669},"tube":{"f":"a_fam_tube.webp","x":55,"y":865,"w":158,"h":255}}}};
@@ -434,8 +435,10 @@ const A=META.anim;
   add(s,`<div class="uph" style="left:21.2%;width:57.5%;top:${pc(P.top,s.T)}"><img src="${P.f}" alt="Armaan and Apoorva"></div>`);
   TX(s,[
    [488,620,'','font-family:var(--script);font-size:8.8cqw;font-weight:500;color:#6e1a22','Armaan <b style="color:#c9a24a;font-weight:500">&amp;</b> Apoorva'],
-   [580,732,'uc','font-size:3.9cqw;font-weight:500;color:#6e1a22','Celebrating their'],
-   [614,770,'uc','font-size:3.9cqw;font-weight:500;color:#6e1a22','union on'],
+   [351,404,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','With the Blessings'],
+   [391,457,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','of our Families'],
+   [578,730,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','To celebrate their'],
+   [619,776,'','font-size:4.4cqw;font-weight:500;letter-spacing:.1em;padding-left:.1em;color:#6e1a22','union on'],
    [655,826,'orn','color:#8a2a2e','<i style="background:linear-gradient(90deg,transparent,#8a2a2e)"></i>❁<i style="background:linear-gradient(90deg,#8a2a2e,transparent)"></i>']
   ],'');
   s.cue={style:{}};
@@ -468,19 +471,18 @@ const A=META.anim;
   });
   plant(s,A.family.banana,'100% 92%',1.4,.7); plant(s,A.family.tube,'40% 100%',2.2,-.7);
   const fy0=(a,b)=>`top:${pc(SET==='std'?a:b,s.T)}`;
-  add(s,`<div class="script" style="left:50%;${fy0(745,1027)};font-size:10.5cqw;font-weight:500;color:#7a1d24">Armaan</div>`);
-  add(s,`<div class="script" style="left:50%;${fy0(1090,1455)};font-size:10.5cqw;font-weight:500;color:#7a1d24;--wd:1.2s">Apoorva</div>`);
+  add(s,`<div class="script" style="left:50%;${fy0(790,1100)};font-size:10.5cqw;font-weight:500;color:#7a1d24">Armaan</div>`);
+  add(s,`<div class="script" style="left:50%;${fy0(1030,1374)};font-size:10.5cqw;font-weight:500;color:#7a1d24;--wd:1.2s">Apoorva</div>`);
   /* the card's own wording, re-set large enough to read on a phone (positions per artwork set) */
   const fy=(a,b)=>`top:${pc(SET==='std'?a:b,s.T)}`;
   [
    [200,250,'dev','font-size:4.8cqw;color:#7a1d24','॥ श्री गणेशाय नमः ॥'],
-   [330,446,'',(SET==='std'?'font-size:4.6cqw;width:56%;white-space:normal':'font-size:4.6cqw;width:70%;white-space:normal'),'We cordially invite you to the'],
-   [470,638,'','font-family:var(--script);font-size:6.2cqw;color:#7a1d24','Wedding Celebrations'],
-   [540,734,'orn','','<i></i>✦<i></i>'],
-   [612,832,'','font-size:4.4cqw','of'],
-   [860,1177,'','font-size:4.2cqw','S/o Smt. Asha &amp; Sh. Arvind Srivastava'],
-   [965,1293,'','font-family:var(--script);font-size:10cqw;color:#c9a24a','&amp;'],
-   [1205,1587,'','font-size:4.2cqw','D/o Smt. Saroj &amp; Sh. Rajesh Jain'],
+   [345,467,'',(SET==='std'?'font-size:4.6cqw;width:80%;white-space:normal;line-height:1.4':'font-size:4.6cqw;width:84%;white-space:normal;line-height:1.4'),'Asha and Arvind Srivastava<br>cordially invite you to the'],
+   [500,680,'','font-family:var(--script);font-size:6.2cqw;color:#7a1d24','Wedding Celebrations'],
+   [572,778,'orn','','<i></i>✦<i></i>'],
+   [648,876,'','font-size:4.4cqw','of their son'],
+   [932,1256,'','font-family:var(--script);font-size:10cqw;color:#c9a24a','&amp;'],
+   [1145,1519,'','font-size:4.2cqw','D/o Smt. Saroj &amp; Sh. Rajesh Jain'],
    [1380,1762,'orn','','<i></i>✦<i></i>'],
    [1444,1828,'','font-size:4.8cqw;font-weight:600;letter-spacing:.16em;padding-left:.16em;color:#7a1d24','18<sup>TH</sup> JANUARY 2027'],
   ].forEach(([a,b,c,st,t])=>add(s,`<div class="tx ${c}" style="${fy(a,b)};${st}">${t}</div>`));
@@ -489,19 +491,19 @@ const A=META.anim;
 /* 6 · wedding */
 { const s=SECTIONS.find(x=>x.id==='wedding');
   TX(s,[
+   [280,384,'','font-size:4.6cqw;font-weight:500;letter-spacing:.2em;padding-left:.2em;color:#f3d79a','॥ Om Sai Ram ॥'],
    [400,520,'ttl','font-size:15cqw','Wedding'],
-   [540,680,'uc','font-size:3.9cqw','A sundowner wedding'],
-   [594,738,'uc','font-size:3.9cqw','beneath the evening sky'],
-   [664,814,'','font-family:var(--script);font-size:5.6cqw','for all seven lifetimes'],
-   [728,886,'orn','color:#f3d79a','<i style="background:linear-gradient(90deg,transparent,#f3d79a)"></i>✦<i style="background:linear-gradient(90deg,#f3d79a,transparent)"></i>'],
-   [800,968,'','font-family:var(--script);font-size:7cqw;font-weight:500;color:#f3d79a','Monday · 18 Jan 2027'],
-   [892,1064,'row','','<span>Reception of Baraat</span><b></b><span>5:30 PM</span>'],
-   [956,1130,'row','','<span>Dinner</span><b></b><span>7:30 PM</span>'],
+   [540,680,'','font-size:5cqw;letter-spacing:.05em','A Sundowner Wedding'],
+   [594,738,'','font-size:5cqw;letter-spacing:.05em','Beneath the Evening Sky'],
+   [680,832,'orn','color:#f3d79a','<i style="background:linear-gradient(90deg,transparent,#f3d79a)"></i>✦<i style="background:linear-gradient(90deg,#f3d79a,transparent)"></i>'],
+   [752,913,'','font-family:var(--script);font-size:6.4cqw;font-weight:500;color:#f3d79a','Monday · 18<sup>th</sup> January 2027'],
+   [850,1020,'row','','<span>Reception of Baraat</span><b></b><span>5:30 pm</span>'],
+   [915,1088,'row','','<span>Dinner</span><b></b><span>7:30 pm</span>'],
    [1080,1270,'uc','font-size:6cqw;font-weight:700;letter-spacing:.12em;color:#f3d79a','Mantaram'],
    [1136,1326,'uc','font-size:4.6cqw;font-weight:600;letter-spacing:.12em','by Royal Pepper'],
    [1184,1374,'uc','font-size:4.2cqw','New Delhi']
   ].map(r=>(r[2]+=' lt',r)),'');
-  plaque(s,1310,1520,{w:'60%',fs:'4.3cqw',ac:'#7a1d24',t:'Traditional Finery',c:['#151515','#8e9399','#14244f']});
+  plaque(s,1310,1520,{w:'60%',fs:'4.3cqw',ac:'#7a1d24',t:'Traditional Finery',c:[]});
   s.enter=first=>{ if(first){ flyIn(s,260); setTimeout(()=>S.templeBell(),300); setTimeout(()=>S.shimmer(),900);} };
 }
 /* 7 · venues — only the Shaadi block, scaled up and centred on the card with the sign-off beneath */
@@ -517,7 +519,13 @@ const A=META.anim;
   const L2='https://maps.google.com/?q=Mantaram%20by%20Royal%20Pepper%20Delhi';
   const a=add(s,`<a class="btn" href="${L2}" target="_blank" rel="noopener" aria-label="Directions to Mantaram" style="left:50%;top:${pc(oy(1565),s.T)};width:${pc(395*FG,s.W)};height:${pc(64*FG,s.T)}"></a>`);
   a.addEventListener('pointerdown',()=>{S.init();S.bell(1568,.05,1.2);buzz(10);});
-  TX(s,[[oy(1492),oy(1492),'uc',`font-size:${(2.2*FG).toFixed(2)}cqw;font-weight:500;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
+  TX(s,[[oy(1492),oy(1492),'uc',`font-size:${(2.6*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
+  /* the Wedding block's title and date, re-set in the same bold style */
+  const th='<sup style="text-transform:none">th</sup>';
+  TX(s,[
+   [oy(1288),oy(1288),'uc',`font-size:${(4.7*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.22em;padding-left:.22em;color:#7a1d24`,'· Wedding ·'],
+   [oy(1343),oy(1343),'uc',`font-size:${(2.75*FG).toFixed(2)}cqw;font-weight:500;letter-spacing:.16em;color:#6b6a2a`,`<i class="ln"></i>Mon, 18${th} Jan<i class="ln"></i>`]
+  ],'');
   const Yb=oy(1565)+32*FG, tall=SET==='tall'?1.1:1;           // bottom edge of the directions button
   TX(s,[
    [Yb+78,Yb+78*tall,'orn','','<i></i>✦<i></i>'],
@@ -682,11 +690,15 @@ setInterval(()=>{ if(!current||document.hidden||reduce||!started||inTransition) 
 
 /* =================== ENVELOPE → FIRST SCENE =================== */
 const song=$('#song'); song.volume=.55;
+/* the song starts from its 10-second mark, and loops back to it (skips the intro) */
+const SONG_START=10;
+song.addEventListener('ended',()=>{ try{ song.currentTime=SONG_START; }catch(e){} song.play().catch(()=>{}); });
 { const E=META.env, A2=META.anim.env, place=(el,sp)=>Object.assign(el.style,{left:pc(sp.x,1087),top:pc(sp.y,1446),width:pc(sp.w,1087)});
   place($('#envsun'),E.sun); place($('#palmL'),A2.palmL); place($('#palmR'),A2.palmR); place($('#eleE'),A2.ele);
   $('#palmL').style.transformOrigin='45% 100%'; $('#palmR').style.transformOrigin='45% 100%'; }
 function openEnvelope(){
   if(started) return; started=true; S.init(); buzz([25,40,25]);
+  try{ song.currentTime=SONG_START; }catch(e){}
   song.play().then(()=>$('#music').classList.add('on')).catch(()=>{});
   $('#hint').style.opacity=0; $('#seal').style.display='none'; $('#open').style.pointerEvents='none';
   S.whoosh();
