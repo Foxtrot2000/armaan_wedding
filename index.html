@@ -481,7 +481,7 @@ const A=META.anim;
    [500,680,'','font-family:var(--script);font-size:6.2cqw;color:#7a1d24','Wedding Celebrations'],
    [572,778,'orn','','<i></i>✦<i></i>'],
    [648,876,'','font-size:4.4cqw','of our son'],
-   [932,1256,'','font-family:var(--script);font-size:10cqw;color:#c9a24a','&amp;'],
+   [932,1256,'','font-family:var(--script);font-size:7.5cqw;color:#c9a24a','with'],
    [1145,1519,'','font-size:4.2cqw','D/o Smt. Saroj &amp; Sh. Rajesh Jain'],
    [1380,1762,'orn','','<i></i>✦<i></i>'],
    [1444,1828,'','font-size:4.8cqw;font-weight:600;letter-spacing:.16em;padding-left:.16em;color:#7a1d24','18<sup>TH</sup> JANUARY 2027'],
@@ -511,6 +511,7 @@ const A=META.anim;
   const L=SET==='std'?{F:.78,ct:610,top0:1030,G:1.28,Y:470}:{F:.92,ct:738,top0:1240,G:1.25,Y:650};
   const ms=EXT.venues.sets.std.map, Mst=(x,y)=>{ const gx=clamp(x/64,0,ms[0].length-1), gy=clamp(y/16,0,ms.length-1), x0=Math.floor(gx), y0=Math.floor(gy), x1=Math.min(x0+1,ms[0].length-1), y1=Math.min(y0+1,ms.length-1), fx=gx-x0, fy=gy-y0;
     return (ms[y0][x0]*(1-fx)+ms[y0][x1]*fx)*(1-fy)+(ms[y1][x0]*(1-fx)+ms[y1][x1]*fx)*fy; };
+  const bd='-webkit-text-stroke:.035em currentColor;';
   const F=L.F, G=L.G, FG=F*G;
   const oy=y=>L.Y+(L.ct+(y-392)*F-L.top0)*G;                 // original-card y -> y on the re-composed artwork
   /* where things from the original Shaadi artwork now sit */
@@ -521,7 +522,6 @@ const A=META.anim;
   a.addEventListener('pointerdown',()=>{S.init();S.bell(1568,.05,1.2);buzz(10);});
   TX(s,[[oy(1492),oy(1492),'uc',`${bd}font-size:${(2.6*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
   /* the Wedding block's title and date, re-set in the same bold style */
-  const bd='-webkit-text-stroke:.035em currentColor;';
   const th='<sup style="text-transform:none">th</sup>';
   TX(s,[
    [oy(1288),oy(1288),'uc',`${bd}font-size:${(4.7*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.22em;padding-left:.22em;color:#7a1d24`,'· Wedding ·'],
@@ -690,7 +690,7 @@ setInterval(()=>{ if(!current||document.hidden||reduce||!started||inTransition) 
 },4800);
 
 /* =================== ENVELOPE → FIRST SCENE =================== */
-const song=$('#song'); song.volume=.55;
+const song=$('#song'); song.volume=.44;
 /* the song starts from its 10-second mark, and loops back to it (skips the intro) */
 const SONG_START=10;
 song.addEventListener('ended',()=>{ try{ song.currentTime=SONG_START; }catch(e){} song.play().catch(()=>{}); });
@@ -732,7 +732,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) song.paus
 
 /* =================== AUTO-PLAY: each card holds, then the next one rises in =================== */
 const AUTO=(()=>{
-  const DUR={us:3.5,date:6,family:8,wedding:8,venues:0};   // seconds per card (0 = last card, stop)
+  const DUR={us:3.5,date:6,family:10,wedding:10,venues:0};   // seconds per card (0 = last card, stop)
   const prog=$('#prog'), pill=$('#ppill'), rp=$('#replay');
   prog.innerHTML=SECTIONS.map(()=>'<i><b></b></i>').join('');
   const bars=[...prog.querySelectorAll('b')];
