@@ -517,7 +517,7 @@ const A=META.anim;
   /* where things from the original Shaadi artwork now sit */
   s.xf={F:FG, x:x=>543+(x-543)*FG, y:(x,y)=>oy(Mst(x,y))};
   plant(s,A.venues.l,'50% 100%',2.6,-.6); plant(s,A.venues.r,'50% 100%',2.6,.6);
-  const L2='https://maps.google.com/?q=Mantaram%20by%20Royal%20Pepper%20Delhi';
+  const L2='https://maps.app.goo.gl/SPAqLexGwemZTKVB7?g_st=aw';
   const a=add(s,`<a class="btn" href="${L2}" target="_blank" rel="noopener" aria-label="Directions to Mantaram" style="left:50%;top:${pc(oy(1565),s.T)};width:${pc(395*FG,s.W)};height:${pc(64*FG,s.T)}"></a>`);
   a.addEventListener('pointerdown',()=>{S.init();S.bell(1568,.05,1.2);buzz(10);});
   TX(s,[[oy(1492),oy(1492),'uc',`${bd}font-size:${(2.6*FG).toFixed(2)}cqw;font-weight:600;letter-spacing:.14em;color:#6b6a2a`,'Alipur, New Delhi']],'');
